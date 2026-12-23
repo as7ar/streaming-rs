@@ -18,7 +18,10 @@ async fn main() -> streaming_rs::Result<()> {
                 println!("[Donation] {nickname} {amount} Cheese: {}", message.content);
             }
             Event::Message(ChatEvent::Subscription { message, months, .. }) => {
-                println!("[Subscription] {} {months} months", message.nickname().unwrap_or("Anonymous"));
+                println!(
+                    "[Subscription] {} {months} months",
+                    message.nickname().unwrap_or("Anonymous")
+                );
             }
             Event::Error(error) => eprintln!("{error}"),
             other => println!("{other:?}"),

@@ -4,10 +4,14 @@ use streaming_rs::cime::{Cime, CimeEvent};
 
 #[tokio::main]
 async fn main() -> streaming_rs::Result<()> {
-    let access = std::env::var("CIME_ACCESS_TOKEN").expect("The CIME_ACCESS_TOKEN environment variable is required");
-    let refresh = std::env::var("CIME_REFRESH_TOKEN").expect("The CIME_REFRESH_TOKEN environment variable is required");
-    let id = std::env::var("CIME_CLIENT_ID").expect("The CIME_CLIENT_ID environment variable is required");
-    let secret = std::env::var("CIME_CLIENT_SECRET").expect("The CIME_CLIENT_SECRET environment variable is required");
+    let access = std::env::var("CIME_ACCESS_TOKEN")
+        .expect("The CIME_ACCESS_TOKEN environment variable is required");
+    let refresh = std::env::var("CIME_REFRESH_TOKEN")
+        .expect("The CIME_REFRESH_TOKEN environment variable is required");
+    let id = std::env::var("CIME_CLIENT_ID")
+        .expect("The CIME_CLIENT_ID environment variable is required");
+    let secret = std::env::var("CIME_CLIENT_SECRET")
+        .expect("The CIME_CLIENT_SECRET environment variable is required");
     let home = std::env::var("HOME").expect("The HOME environment variable is required");
 
     let mut connection = Cime::builder(access, refresh)

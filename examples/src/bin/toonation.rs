@@ -4,8 +4,8 @@ use streaming_rs::toonation::Toonation;
 
 #[tokio::main]
 async fn main() -> streaming_rs::Result<()> {
-    let key = std::env::var("TOONATION_KEY")
-        .expect("The TOONATION_KEY environment variable is required");
+    let key =
+        std::env::var("TOONATION_KEY").expect("The TOONATION_KEY environment variable is required");
     let mut connection = Toonation::connect(key).await?;
 
     while let Some(event) = connection.next().await {
