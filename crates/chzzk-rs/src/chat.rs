@@ -116,7 +116,6 @@ enum Command {
 struct Session {
     chat_channel_id: String,
     access_token: String,
-    extra_token: Option<String>,
     user_id: String,
     session_id: Option<String>,
     last_ping: tokio::time::Instant,
@@ -147,19 +146,16 @@ impl Protocol for ChatProtocol {
             .as_str()
             .ok_or_else(|| Error::Unavailable("the chat access token is missing".into()))?
             .to_owned();
-        let extra_token = content["extraToken"].as_str().map(str::to_owned);
-        let server = server_number(&chat_channel_id);
         let now = tokio::time::Instant::now();
         self.session = Some(Session {
             chat_channel_id,
             access_token,
-            extra_token,
             user_id,
             session_id: None,
             last_ping: now,
             last_activity: now,
         });
-        Ok(format!("wss://kr-ss{server}.chat.naver.com/chat"))
+        Ok(format!("wss://kr-ss{}.chat.naver.com/chat", server_number(&self.channel_id)))
     }
 
     fn on_open(&mut self, actions: &mut Actions<ChatEvent>) {
@@ -216,15 +212,11 @@ impl Protocol for ChatProtocol {
         };
         actions.send.push(match command {
             Command::Send(content) => {
-                let extra_token = s.extra_token.as_deref().ok_or_else(|| {
-                    Error::Unavailable("the chat extra token is missing".into())
-                })?;
                 let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default();
                 send_frame(
                     &s.chat_channel_id,
                     &self.channel_id,
                     sid,
-                    extra_token,
                     &content,
                     now.as_millis() as u64,
                 )
@@ -286,9 +278,9 @@ impl Chzzk {
     }
 }
 
-fn server_number(chat_channel_id: &str) -> u32 {
-    let sum: u32 = chat_channel_id.chars().map(u32::from).sum();
-    sum % 9 + 1
+fn server_number(channel_id: &str) -> u32 {
+    let sum: i64 = channel_id.chars().map(|c| c.to_digit(36).map_or(-1, i64::from)).sum();
+    (sum.unsigned_abs() % 9) as u32 + 1
 }
 
 fn connect_frame(chat_channel_id: &str, token: &str, user_id: &str, can_send: bool) -> String {
@@ -320,20 +312,15 @@ fn send_frame(
     chat_channel_id: &str,
     channel_id: &str,
     sid: &str,
-    extra_token: &str,
     content: &str,
     at: u64,
 ) -> String {
     let extras = json!({
-        "chatType": "STREAMING",
-        "osType": "PC",
-        "extraToken": extra_token,
-        "streamingChannelId": channel_id,
-        "emojis": {}
+        "chatType": "STREAMING", "osType": "PC", "streamingChannelId": channel_id, "emojis": ""
     });
     json!({
         "cid": chat_channel_id, "svcid": "game", "ver": "3", "cmd": SEND_CHAT, "tid": 3,
-        "sid": sid, "retry": false,
+        "sid": sid,
         "bdy": { "extras": extras.to_string(), "msg": content, "msgTime": at, "msgTypeCode": TYPE_TEXT }
     })
     .to_string()
@@ -476,19 +463,8 @@ mod tests {
     }
 
     #[test]
-    fn builds_chat_send_frame_with_extra_token() {
-        let frame = send_frame("chat", "channel", "session", "extra", "hello", 123);
-        let root: Value = serde_json::from_str(&frame).unwrap();
-        let extras: Value = serde_json::from_str(root["bdy"]["extras"].as_str().unwrap()).unwrap();
-        assert_eq!(extras["extraToken"], "extra");
-        assert_eq!(extras["streamingChannelId"], "channel");
-        assert!(extras["emojis"].is_object());
-        assert!(!root["retry"].as_bool().unwrap());
-    }
-
-    #[test]
     fn server_number_matches_kotlin() {
-        assert_eq!(server_number("abc"), 7);
-        assert_eq!(server_number("a"), 8);
+        assert_eq!(server_number("0123456789"), 1);
+        assert_eq!(server_number("a"), 2);
     }
 }
