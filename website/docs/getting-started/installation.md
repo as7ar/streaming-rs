@@ -1,27 +1,27 @@
 ---
-title: 설치
+title: Installation
 ---
 
-# 설치
+# Installation
 
-Rust 1.88 이상. 비동기 런타임은 [Tokio](https://tokio.rs).
+Requires Rust 1.88 or later and the [Tokio](https://tokio.rs) runtime.
 
-## 통합 크레이트
+## Umbrella crate
 
-```toml title="Cargo.toml"
+```toml
 [dependencies]
 streaming-rs = { version = "0.1", features = ["chzzk", "soop"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
-`features = ["full"]`이면 전체 플랫폼 포함. 기본값은 모두 꺼짐.
+`features = ["full"]` enables every platform. Nothing is enabled by default.
 
-## 플랫폼 하나만
+## A single platform
 
-```toml title="Cargo.toml"
+```toml
 [dependencies]
 soop-rs = "0.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
-이 문서의 예제는 통합 크레이트의 경로(`streaming_rs::soop`) 기준. 단독 크레이트는 `soop_rs`.
+Examples in these docs use umbrella paths (`streaming_rs::soop`). With a standalone crate, use `soop_rs`.

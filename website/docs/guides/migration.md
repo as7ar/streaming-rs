@@ -1,8 +1,8 @@
 ---
-title: 옮겨 오기
+title: Migration
 ---
 
-# 옮겨 오기
+# Migration
 
 ## OnAir (Java)
 
@@ -13,9 +13,9 @@ title: 옮겨 오기
 | `new WeflabBuilder(key).addListener(..).build()` | `Weflab::connect(key).await?` |
 | `new YouTubeBuilder().setApiKey(k).setVideoId(v).build()` | `YouTube::new(k)?.connect(v).await?` |
 | `new TwitchBuilder()...build()` | `TwitchChat`, `TwitchEvents`, `Helix` |
-| listener의 `onDonation` | `next()`의 `Event::Message` |
+| `onDonation` on a listener | `Event::Message` from `next()` |
 
-Twitch PubSub은 종료, EventSub으로 대체.
+Twitch PubSub was shut down and replaced by EventSub.
 
 ## chzzk4k (Kotlin)
 
@@ -27,4 +27,4 @@ Twitch PubSub은 종료, EventSub으로 대체.
 | `chzzk.sessionSocket()` | `chzzk.connect_session(kind, &events).await?` |
 | `chat.events.collect` | `while let Some(event) = chat.next().await` |
 
-`async` 모듈(Java용)은 미포함.
+The `async` module (for Java) is not included.

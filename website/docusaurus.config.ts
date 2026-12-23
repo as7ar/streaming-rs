@@ -1,6 +1,6 @@
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import { rustDark, rustLight } from './src/prism/rust';
+import { rustDark, rustLight } from './src/prism/rust.ts';
 
 // rustdoc의 숨김 줄(`# ...`)은 사이트에서 제외
 const hideRustdocLines = (content: string): string =>
@@ -12,7 +12,7 @@ const hideRustdocLines = (content: string): string =>
 
 const config: Config = {
   title: 'streaming-rs',
-  tagline: '방송 채팅·후원 Rust 라이브러리',
+  tagline: 'Live chat and donations for Rust',
   favicon: 'img/logo.svg',
   url: 'https://mrjimin.github.io',
   baseUrl: '/streaming-rs/',
@@ -24,7 +24,11 @@ const config: Config = {
     preprocessor: ({ fileContent }) => hideRustdocLines(fileContent),
     hooks: { onBrokenMarkdownLinks: 'throw' },
   },
-  i18n: { defaultLocale: 'ko', locales: ['ko'] },
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'ko'],
+    localeConfigs: { en: { label: 'English' }, ko: { label: '한국어' } },
+  },
   presets: [
     [
       'classic',
@@ -35,7 +39,14 @@ const config: Config = {
           editUrl: 'https://github.com/mrjimin/streaming-rs/tree/main/website/',
         },
         blog: false,
-        theme: { customCss: './src/css/custom.css' },
+        theme: {
+          customCss: [
+            require.resolve('@fontsource/pixelify-sans/500.css'),
+            require.resolve('@fontsource/pixelify-sans/700.css'),
+            require.resolve('neodgm-pro/index.css'),
+            './src/css/custom.css',
+          ],
+        },
       } satisfies Preset.Options,
     ],
   ],
@@ -45,8 +56,9 @@ const config: Config = {
       title: 'streaming-rs',
       logo: { alt: 'streaming-rs', src: 'img/logo.svg' },
       items: [
-        { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: '문서' },
+        { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' },
         { href: 'https://docs.rs/streaming-rs', label: 'API', position: 'left' },
+        { type: 'localeDropdown', position: 'right' },
         { href: 'https://crates.io/crates/streaming-rs', label: 'crates.io', position: 'right' },
         { href: 'https://github.com/mrjimin/streaming-rs', label: 'GitHub', position: 'right' },
       ],

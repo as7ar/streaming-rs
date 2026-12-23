@@ -1,12 +1,12 @@
 ---
-title: 치지직 채팅과 세션
+title: CHZZK chat and sessions
 ---
 
-# 치지직 채팅과 세션
+# CHZZK chat and sessions
 
-[chzzk4k](https://github.com/mrjimin/chzzk4k)를 Rust로 옮긴 `chzzk-rs`.
+`chzzk-rs` is a Rust port of [chzzk4k](https://github.com/mrjimin/chzzk4k).
 
-## 채팅
+## Chat
 
 ```rust no_run
 use streaming_rs::chzzk::{Chzzk, chat::ChatEvent};
@@ -14,27 +14,27 @@ use streaming_rs::Event;
 
 # async fn run() -> streaming_rs::Result<()> {
 let chzzk = Chzzk::anonymous()?;
-let mut chat = chzzk.connect_chat("채널ID").await?;
+let mut chat = chzzk.connect_chat("channel_id").await?;
 chat.request_recent_chats(50).await?;
 
 while let Some(event) = chat.next().await {
     let Event::Message(event) = event else { continue };
     match event {
         ChatEvent::Message(m) => println!("{}", m.content),
-        ChatEvent::Donation { message, amount, .. } => println!("{amount}치즈: {}", message.content),
-        ChatEvent::Subscription { months, tier_name, .. } => println!("{tier_name} {months}개월"),
-        ChatEvent::RecentChats { events, .. } => println!("최근 채팅 {}개", events.len()),
+        ChatEvent::Donation { message, amount, .. } => println!("{amount}: {}", message.content),
+        ChatEvent::Subscription { months, tier_name, .. } => println!("{tier_name}: {months} months"),
+        ChatEvent::RecentChats { events, .. } => println!("{} recent chats", events.len()),
     }
 }
 # Ok(())
 # }
 ```
 
-채팅을 보내려면 로그인(OAuth 토큰이나 네이버 쿠키)하고 `chat.send("안녕")` 호출.
+To send messages, log in (OAuth token or Naver cookies) and call `chat.send("hello")`.
 
-## 공식 세션
+## Official sessions
 
-OpenAPI의 세션 이벤트. 재연결 시 구독 복구.
+Session events from the OpenAPI. Subscriptions are restored after reconnecting.
 
 ```rust no_run
 use streaming_rs::chzzk::{Chzzk, SessionEventType, SessionType, session::SessionEvent};

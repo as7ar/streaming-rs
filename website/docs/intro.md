@@ -1,23 +1,23 @@
 ---
-title: 소개
+title: Introduction
 slug: /intro
 ---
 
 # streaming-rs
 
-방송 채팅·후원 수신용 Rust 라이브러리 모음. 플랫폼별 크레이트로 분리, 필요한 것만 선택.
+Rust libraries for receiving live chat and donations from streaming platforms. Each platform is its own crate, so you take only what you need.
 
-| 크레이트 | feature | 받는 것 |
+| Crate | Feature | Receives |
 | --- | --- | --- |
-| [`chzzk-rs`](platforms/chzzk.md) | `chzzk` | 치지직 채팅, 후원, 구독, REST, OAuth |
-| [`soop-rs`](platforms/soop.md) | `soop` | SOOP 채팅, 별풍선 |
-| [`toonation-rs`](platforms/toonation.md) | `toonation` | 투네이션 후원 |
-| [`weflab-rs`](platforms/weflab.md) | `weflab` | 위플랩 후원 |
-| [`youtube-live-rs`](platforms/youtube.md) | `youtube` | 라이브 채팅, Super Chat, Super Sticker |
-| [`twitch-live-rs`](platforms/twitch.md) | `twitch` | 채팅, 비트, 구독, 채널 포인트 |
+| [`chzzk-rs`](platforms/chzzk.md) | `chzzk` | CHZZK chat, donations, subscriptions, REST, OAuth |
+| [`soop-rs`](platforms/soop.md) | `soop` | SOOP chat, balloons |
+| [`toonation-rs`](platforms/toonation.md) | `toonation` | Toonation donations |
+| [`weflab-rs`](platforms/weflab.md) | `weflab` | Weflab donations |
+| [`youtube-live-rs`](platforms/youtube.md) | `youtube` | Live chat, Super Chat, Super Sticker |
+| [`twitch-live-rs`](platforms/twitch.md) | `twitch` | Chat, bits, subscriptions, channel points |
 
-`streaming-rs`는 이들을 feature로 묶은 통합 크레이트. `streaming-core-rs`는 재연결·이벤트 담당.
+`streaming-rs` bundles them behind features. `streaming-core-rs` handles reconnection and events.
 
 :::note
-각 플랫폼과 무관한 비공식 프로젝트. 비공식 API는 예고 없이 변경 가능.
+Unofficial project, not affiliated with any platform. Unofficial APIs may change without notice.
 :::

@@ -1,17 +1,17 @@
 ---
-title: 위플랩
+title: Weflab
 ---
 
-# 위플랩
+# Weflab
 
-`https://weflab.com/page/<키>`의 `<키>` 필요.
+You need `<key>` from `https://weflab.com/page/<key>`.
 
 ```rust no_run
 use streaming_rs::weflab::Weflab;
 use streaming_rs::Event;
 
 # async fn run() -> streaming_rs::Result<()> {
-let mut weflab = Weflab::connect("페이지키").await?;
+let mut weflab = Weflab::connect("page_key").await?;
 println!("{}", weflab.streamer().name);
 
 while let Some(event) = weflab.next().await {
@@ -23,4 +23,4 @@ while let Some(event) = weflab.next().await {
 # }
 ```
 
-테스트 후원은 `is_test`가 `true`.
+Test donations have `is_test` set to `true`.

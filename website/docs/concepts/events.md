@@ -1,31 +1,31 @@
 ---
-title: 이벤트와 연결
+title: Events and connections
 ---
 
-# 이벤트와 연결
+# Events and connections
 
-모든 실시간 연결은 `next()`로 같은 `Event<T>` 반환. `T`만 플랫폼별로 다름.
+Every live connection returns the same `Event<T>` from `next()`. Only `T` differs per platform.
 
-| 이벤트 | 언제 |
+| Event | When |
 | --- | --- |
-| `Connected { reconnect }` | 연결 또는 재연결 성공 |
-| `Message(T)` | 채팅, 후원 등 |
-| `Error(error)` | 메시지 하나를 못 읽었거나 연결에 문제가 생김 |
-| `Disconnected { reason, will_reconnect }` | 연결이 끊김 |
+| `Connected { reconnect }` | Connected or reconnected |
+| `Message(T)` | Chat, donation and so on |
+| `Error(error)` | One message could not be read, or the connection has a problem |
+| `Disconnected { reason, will_reconnect }` | Connection dropped |
 
-`next()`가 `None`이면 연결이 완전히 종료.
+`None` from `next()` means the connection has fully ended.
 
-## 재연결
+## Reconnection
 
-- `connect`는 첫 연결 성공 시 반환. 실패하면 `Err`
-- 그 뒤에 끊기면 1초부터 두 배씩, 최대 30초 간격으로 재시도
-- 다시 해도 소용없는 오류(인증 실패, 서버 거절)는 중지
-- YouTube는 폴링 방식이라 방송이 끝나면 연결도 종료
+- `connect` returns after the first connection succeeds, or `Err` if it fails.
+- After a drop it retries with doubling delays, from 1 second up to 30 seconds.
+- It stops on errors that retrying cannot fix (authentication failure, rejection).
+- YouTube uses polling, so the connection ends when the broadcast ends.
 
-## 종료
+## Closing
 
-`close().await`를 부르거나 값을 drop하면 종료.
+Call `close().await` or drop the value.
 
 :::warning
-이벤트는 버리지 않고 메모리에 누적. `next()` 계속 호출 필요. 오래 걸리는 처리는 다른 task로 분리.
+Events are queued in memory and never discarded. Keep calling `next()`, and move slow work to another task.
 :::

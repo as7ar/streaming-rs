@@ -1,6 +1,6 @@
 {
   "extends": "@docusaurus/tsconfig",
-  "compilerOptions": { "baseUrl": ".", "strict": true },
+  "compilerOptions": { "baseUrl": ".", "strict": true, "allowImportingTsExtensions": true, "noEmit": true },
   "include": ["src", "docusaurus.config.ts", "sidebars.ts"],
   "exclude": ["build", ".docusaurus", "node_modules"]
 }

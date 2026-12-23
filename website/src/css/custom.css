@@ -61,8 +61,8 @@
   box-shadow: none;
 }
 
-.navbar__title {
-  font-family: var(--ifm-font-family-monospace);
+.tabs {
+  flex-wrap: wrap;
 }
 
 .markdown p,
@@ -85,7 +85,7 @@
   border-bottom: 1px solid var(--line);
   background: var(--code-head);
   color: var(--strong);
-  font-family: var(--ifm-font-family-monospace);
+  font-family: var(--ifm-font-family-monospace), monospace;
   font-size: 0.8rem;
 }
 

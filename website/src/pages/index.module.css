@@ -2,6 +2,7 @@
   padding: 4.5rem 1.5rem;
   border-bottom: 1px solid var(--line);
   background:
+    radial-gradient(rgba(194, 74, 18, 0.22) 2px, transparent 2px) 0 0 / 18px 18px,
     radial-gradient(60rem 30rem at 85% -10%, rgba(245, 154, 82, 0.28), transparent 70%),
     linear-gradient(180deg, var(--tint), var(--bg));
 }
@@ -21,7 +22,7 @@
 
 .title {
   margin: 0.75rem 0;
-  font-family: var(--ifm-font-family-monospace);
+  font-family: 'Pixelify Sans', 'NeoDunggeunmo Pro', monospace;
   font-size: clamp(2.4rem, 5vw, 3.6rem);
   color: var(--strong);
 }
@@ -53,7 +54,9 @@
 }
 
 .heading {
-  font-size: 1.7rem;
+  font-family: 'NeoDunggeunmo Pro', monospace;
+  font-size: 2rem;
+  font-weight: 400;
   color: var(--strong);
 }
 
@@ -98,7 +101,8 @@
 }
 
 .card strong {
-  font-size: 1.1rem;
+  font-family: 'NeoDunggeunmo Pro', monospace;
+  font-size: 1.2rem;
   color: var(--strong);
 }
 
@@ -110,4 +114,43 @@
   .heroInner {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.home h2,
+.home h3,
+.home :global(.button),
+.home :global(.tabs__item),
+.home :global(.code-label) {
+  font-family: 'NeoDunggeunmo Pro', monospace;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
+}
+
+.home :global(.button),
+.home :global(.theme-code-block),
+.home .card,
+.home .feature {
+  border-radius: 0 !important;
+}
+
+.home :global(.button),
+.home :global(.theme-code-block),
+.home .card {
+  box-shadow: 6px 6px 0 rgba(122, 46, 18, 0.22) !important;
+}
+
+.home .card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 rgba(194, 74, 18, 0.35) !important;
+}
+
+.home :global(.button),
+.home :global(.tabs__item),
+.home .card strong {
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.home :global(.code-label) {
+  font-size: 1rem;
 }

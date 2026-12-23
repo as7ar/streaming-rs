@@ -4,9 +4,9 @@ title: Twitch
 
 # Twitch
 
-## 채팅
+## Chat
 
-읽기는 로그인 없이 가능.
+Reading needs no login.
 
 ```rust no_run
 use streaming_rs::twitch::TwitchChat;
@@ -23,11 +23,11 @@ while let Some(event) = chat.next().await {
 # }
 ```
 
-보내려면 `chat:read`, `chat:edit` 권한 토큰으로 `connect_as` 후 `chat.command("안녕".into())` 호출.
+To send, use `connect_as` with a token that has `chat:read` and `chat:edit`, then `chat.command("hello".into())`.
 
-## 이벤트 (EventSub)
+## Events (EventSub)
 
-| 종류 | 권한 |
+| Kind | Scope |
 | --- | --- |
 | `Cheer` | `bits:read` |
 | `Subscribe`, `Resubscribe`, `Gift` | `channel:read:subscriptions` |
@@ -39,7 +39,7 @@ use streaming_rs::twitch::{Helix, SubscriptionKind, TwitchEvents};
 # async fn run() -> streaming_rs::Result<()> {
 let helix = Helix::new("client_id", "access_token")?;
 let me = helix.user_by_login("channel").await?;
-println!("팔로워 {}", helix.follower_total(&me.id).await?);
+println!("followers {}", helix.follower_total(&me.id).await?);
 
 let kinds = [SubscriptionKind::Cheer, SubscriptionKind::Resubscribe];
 let mut events = TwitchEvents::connect(helix, me.id, &kinds).await?;
@@ -51,5 +51,5 @@ while let Some(event) = events.next().await {
 ```
 
 :::note
-`Subscribe`에는 재구독 미포함. `Resubscribe`는 시청자가 채팅에 공유한 경우만 수신.
+`Subscribe` excludes resubscriptions. `Resubscribe` arrives only when a viewer shares it in chat.
 :::

@@ -1,0 +1,14 @@
+{
+  "sidebar.docs.category.Getting started": {
+    "message": "시작하기"
+  },
+  "sidebar.docs.category.Concepts": {
+    "message": "개념"
+  },
+  "sidebar.docs.category.Platforms": {
+    "message": "플랫폼"
+  },
+  "sidebar.docs.category.Guides": {
+    "message": "가이드"
+  }
+}
