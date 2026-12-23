@@ -4,11 +4,11 @@ import { rustDark, rustLight } from './src/prism/rust.ts';
 
 // rustdoc의 숨김 줄(`# ...`)은 사이트에서 제외
 const hideRustdocLines = (content: string): string =>
-  content.replace(
-    /^(```rust[^\n]*\n)([\s\S]*?)^```/gm,
-    (_, open: string, body: string) =>
-      `${open}${body.split('\n').filter((line) => !/^\s*#( |$)/.test(line)).join('\n')}\`\`\``,
-  );
+    content.replace(
+        /^(```rust[^\n]*\n)([\s\S]*?)^```/gm,
+        (_, open: string, body: string) =>
+            `${open}${body.split('\n').filter((line) => !/^\s*#( |$)/.test(line)).join('\n')}\`\`\``,
+    );
 
 const config: Config = {
   title: 'streaming-rs',
@@ -51,6 +51,8 @@ const config: Config = {
     ],
   ],
   themeConfig: {
+    image: process.env.DOCUSAURUS_CURRENT_LOCALE === 'ko' ? 'img/social-card-ko.png' : 'img/social-card.png',
+    metadata: [{ name: 'theme-color', content: '#c24a12' }],
     colorMode: { defaultMode: 'light', respectPrefersColorScheme: false },
     navbar: {
       title: 'streaming-rs',
