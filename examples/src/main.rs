@@ -1,3 +1,3 @@
-mod soop;
-
-fn main() {}
+fn main() {
+    println!("Hello, Stream!")
+}

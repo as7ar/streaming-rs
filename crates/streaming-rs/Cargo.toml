@@ -8,7 +8,7 @@ authors.workspace = true
 repository.workspace = true
 readme = "README.md"
 documentation = "https://docs.rs/streaming-rs"
-keywords = ["streaming", "chat", "donation", "chzzk", "twitch"]
+keywords = ["streaming", "chat", "donation", "chzzk", "twitch", "cime"]
 categories = ["api-bindings", "asynchronous"]
 license = "MIT"
 
@@ -23,6 +23,7 @@ toonation-rs = { workspace = true, optional = true }
 weflab-rs = { workspace = true, optional = true }
 youtube-live-rs = { workspace = true, optional = true }
 twitch-live-rs = { workspace = true, optional = true }
+cime-rs = { workspace = true, optional = true }
 
 [features]
 default = []
@@ -32,4 +33,5 @@ toonation = ["dep:toonation-rs"]
 weflab = ["dep:weflab-rs"]
 youtube = ["dep:youtube-live-rs"]
 twitch = ["dep:twitch-live-rs"]
-full = ["chzzk", "soop", "toonation", "weflab", "youtube", "twitch"]
+cime = ["dep:cime-rs"]
+full = ["chzzk", "soop", "toonation", "weflab", "youtube", "twitch", "cime"]
