@@ -149,9 +149,6 @@ fn parse_donation(json: &str) -> Result<Option<Donation>> {
         return Ok(None);
     }
     let body = &packet[1];
-    if body["type"] != "donation" && body["type"] != "test_donation" {
-        return Ok(None);
-    }
     let data = &body["data"];
     let Some(amount) = number(&data["value"]) else { return Ok(None) };
     Ok(Some(Donation {

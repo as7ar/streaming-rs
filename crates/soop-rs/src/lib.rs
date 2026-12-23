@@ -243,7 +243,7 @@ impl Protocol for SoopProtocol {
         };
         let data: Vec<&str> = parts.collect();
         match command {
-            CONNECT => {
+            CONNECT if text == packet(CONNECT, &format!("{F}{F}16|0{F}")).replace(ESC, "") => {
                 actions
                     .send
                     .push(packet(JOIN, &format!("{F}{}{F}{F}{F}{F}{F}", self.live.chat_no)));
@@ -325,6 +325,17 @@ mod tests {
             packet(CONNECT, "\u{c}\u{c}\u{c}16\u{c}"),
             "\u{1b}\t000100000600\u{c}\u{c}\u{c}16\u{c}"
         );
+    }
+
+    #[test]
+    fn only_successful_connect_marks_ready() {
+        let mut p = SoopProtocol::new("bj".into(), false);
+        let mut a = Actions::default();
+        p.on_text(&packet(CONNECT, &format!("{F}{F}16|1{F}")), &mut a).unwrap();
+        assert!(!a.ready && a.send.is_empty());
+        p.on_text(&packet(CONNECT, &format!("{F}{F}16|0{F}")), &mut a).unwrap();
+        assert!(a.ready);
+        assert_eq!(a.send.len(), 1);
     }
 
     #[test]
