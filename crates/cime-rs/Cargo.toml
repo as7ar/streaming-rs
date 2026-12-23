@@ -1,0 +1,22 @@
+[package]
+name = "cime-rs"
+description = "Unofficial CIME chat, donation and subscription client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+license = "MIT"
+keywords = ["cime", "streaming", "chat", "donation"]
+categories = ["api-bindings", "asynchronous"]
+
+[dependencies]
+streaming-core-rs.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }
