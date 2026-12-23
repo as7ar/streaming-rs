@@ -222,6 +222,10 @@ impl Protocol for SoopProtocol {
     type Message = SoopEvent;
     type Command = std::convert::Infallible;
 
+    fn subprotocol(&self) -> Option<&'static str> {
+        Some("chat")
+    }
+
     async fn url(&mut self) -> Result<String> {
         self.live = live_info(&self.requested_id).await?;
         Ok(format!(
@@ -243,7 +247,7 @@ impl Protocol for SoopProtocol {
         };
         let data: Vec<&str> = parts.collect();
         match command {
-            CONNECT => {
+            CONNECT if text == packet(CONNECT, &format!("{F}{F}16|0{F}")).replace(ESC, "") => {
                 actions
                     .send
                     .push(packet(JOIN, &format!("{F}{}{F}{F}{F}{F}{F}", self.live.chat_no)));
@@ -270,7 +274,7 @@ impl Protocol for SoopProtocol {
                 let [message, id, _, _, _, nickname, ..] = data.as_slice() else {
                     return Err(Error::Parse("short chat packet".into()));
                 };
-                let waiting = self.pending.iter().position(|(_, d)| d.donor.nickname == *nickname);
+                let waiting = self.pending.iter().position(|(_, d)| d.donor.id == *id);
                 if let Some((_, mut donation)) = waiting.and_then(|i| self.pending.remove(i)) {
                     donation.message = (*message).into();
                     actions.emit.push(SoopEvent::Donation(donation));
@@ -328,6 +332,17 @@ mod tests {
     }
 
     #[test]
+    fn only_successful_connect_marks_ready() {
+        let mut p = SoopProtocol::new("bj".into(), false);
+        let mut a = Actions::default();
+        p.on_text(&packet(CONNECT, &format!("{F}{F}16|1{F}")), &mut a).unwrap();
+        assert!(!a.ready && a.send.is_empty());
+        p.on_text(&packet(CONNECT, &format!("{F}{F}16|0{F}")), &mut a).unwrap();
+        assert!(a.ready);
+        assert_eq!(a.send.len(), 1);
+    }
+
+    #[test]
     fn donation_is_merged_with_its_message() {
         let mut p = SoopProtocol::new("bj".into(), false);
         assert!(feed(&mut p, &frame(BALLOON, &["bj", "u1", "닉", "5", "0"])).is_empty());
@@ -335,6 +350,14 @@ mod tests {
         assert!(
             matches!(&events[..], [SoopEvent::Donation(d)] if d.amount == 500 && d.message == "응원")
         );
+    }
+
+    #[test]
+    fn same_nickname_does_not_merge_different_users() {
+        let mut p = SoopProtocol::new("bj".into(), false);
+        feed(&mut p, &frame(BALLOON, &["bj", "u1", "닉", "5"]));
+        let events = feed(&mut p, &frame(CHAT, &["안녕", "u2", "0", "0", "0", "닉"]));
+        assert!(matches!(&events[..], [SoopEvent::Chat(c)] if c.user.id == "u2"));
     }
 
     #[test]

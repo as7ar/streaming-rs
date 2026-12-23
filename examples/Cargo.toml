@@ -1,0 +1,11 @@
+[package]
+name = "stream-example"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
+streaming-rs = { path = "../crates/streaming-rs", features = ["full"] }

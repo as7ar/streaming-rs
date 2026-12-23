@@ -1,4 +1,4 @@
-import type { PrismTheme } from 'prism-react-renderer';
+import type {PrismTheme} from 'prism-react-renderer';
 
 type Palette = Record<'text' | 'bg' | 'comment' | 'keyword' | 'type' | 'func' | 'string' | 'number' | 'macro' | 'punct', string>;
 

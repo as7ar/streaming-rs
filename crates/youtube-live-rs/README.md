@@ -19,11 +19,11 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```rust,no_run
 #[tokio::main]
 async fn main() -> youtube_live_rs::Result<()> {
-    let youtube = youtube_live_rs::YouTube::new("api_key")?;
-    let mut chat = youtube.connect("video_id").await?;
+    let mut chat = youtube_live_rs::YouTube::new()?.connect("video_id").await?;
     while let Some(event) = chat.next().await {
         println!("{event:?}");
     }
     Ok(())
 }
+
 ```

@@ -68,8 +68,11 @@ async fn load_payload(key: &str) -> Result<String> {
 
 /// 페이지의 스크립트에는 `\u0022payload\u0022:\u0022...\u0022,` 형태로 포함
 fn parse_payload(html: &str) -> Option<String> {
-    let pattern = regex::Regex::new(r"\\u0022payload\\u0022:\\u0022(.*?)\\u0022,").ok()?;
-    let payload = pattern.captures(html)?.get(1)?.as_str();
+    let patterns =
+        [r#""payload"\s*:\s*"([^"]+)""#, r#"\\u0022payload\\u0022:\\u0022([^\\"]+)\\u0022"#];
+    let payload = patterns.iter().find_map(|pattern| {
+        regex::Regex::new(pattern).ok()?.captures(html)?.get(1).map(|value| value.as_str())
+    })?;
     let safe = payload.chars().all(|c| c.is_ascii_alphanumeric() || "._-=".contains(c));
     (safe && !payload.is_empty()).then(|| payload.to_owned())
 }
@@ -113,6 +116,10 @@ impl Protocol for ToonationProtocol {
     fn keepalive(&self) -> Option<Duration> {
         Some(Duration::from_secs(12))
     }
+
+    fn ping_payload(&self) -> Vec<u8> {
+        b"#ping".to_vec()
+    }
 }
 
 /// 헤드리스 Chrome으로 후원 페이지를 열어 스트리머 닉네임 조회
@@ -148,7 +155,16 @@ mod tests {
         let html =
             r#"<script>x("{\u0022payload\u0022:\u0022abc.DEF-1\u0022,\u0022a\u0022:1}")</script>"#;
         assert_eq!(parse_payload(html).as_deref(), Some("abc.DEF-1"));
+        assert_eq!(
+            parse_payload(r#"<script>{"payload":"abc123","other":1}</script>"#).as_deref(),
+            Some("abc123")
+        );
         assert_eq!(parse_payload("<html></html>"), None);
+    }
+
+    #[test]
+    fn sends_expected_ping_payload() {
+        assert_eq!(ToonationProtocol { key: "key".into() }.ping_payload(), b"#ping".to_vec());
     }
 
     #[test]

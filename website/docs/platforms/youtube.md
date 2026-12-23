@@ -4,14 +4,14 @@ title: YouTube
 
 # YouTube
 
-You need a [YouTube Data API v3](https://developers.google.com/youtube/v3) key and a live video ID.
+Only a live video ID is needed. Uses unofficial InnerTube endpoints, which may change without notice.
 
 ```rust no_run
 use streaming_rs::youtube::{YouTube, YouTubeEvent};
 use streaming_rs::Event;
 
 # async fn run() -> streaming_rs::Result<()> {
-let youtube = YouTube::new("api_key")?;
+let youtube = YouTube::new()?;
 let info = youtube.channel_info("video_id").await?;
 println!("{}", info.name);
 
@@ -32,4 +32,4 @@ while let Some(event) = chat.next().await {
 ```
 
 - Messages sent before connecting are skipped. Use `connect_with("video_id", true)` to receive them.
-- Uses API quota. Check usage in the Google Cloud console for long broadcasts.
+- Uses unofficial InnerTube endpoints, which may change without notice.
