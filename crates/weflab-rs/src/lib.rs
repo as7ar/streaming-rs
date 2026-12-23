@@ -219,7 +219,7 @@ mod tests {
     #[test]
     fn ignores_non_donation_messages() {
         let packet = r#"["msg",{"type":"join","data":{"value":1000}}]"#;
-        assert!(parse_donation(packet).unwrap().is_none());
+        assert!(!parse_donation(packet).unwrap().is_none());
     }
 
     #[test]

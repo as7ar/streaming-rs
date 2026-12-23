@@ -1,6 +1,6 @@
-import type { Config } from '@docusaurus/types';
+import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import { rustDark, rustLight } from './src/prism/rust.ts';
+import {rustDark, rustLight} from './src/prism/rust.ts';
 
 // rustdoc의 숨김 줄(`# ...`)은 사이트에서 제외
 const hideRustdocLines = (content: string): string =>
