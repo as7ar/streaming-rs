@@ -220,6 +220,12 @@ mod tests {
     }
 
     #[test]
+    fn ignores_non_donation_messages() {
+        let packet = r#"["msg",{"type":"join","data":{"value":1000}}]"#;
+        assert!(parse_donation(packet).unwrap().is_none());
+    }
+
+    #[test]
     fn handshake_then_donation() {
         let mut p = WeflabProtocol { idx: "12".into() };
         let mut a = Actions::default();

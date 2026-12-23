@@ -338,6 +338,14 @@ mod tests {
     }
 
     #[test]
+    fn same_nickname_does_not_merge_different_users() {
+        let mut p = SoopProtocol::new("bj".into(), false);
+        feed(&mut p, &frame(BALLOON, &["bj", "u1", "닉", "5"]));
+        let events = feed(&mut p, &frame(CHAT, &["안녕", "u2", "0", "0", "0", "닉"]));
+        assert!(matches!(&events[..], [SoopEvent::Chat(c)] if c.user.id == "u2"));
+    }
+
+    #[test]
     fn donations_without_messages_are_not_lost() {
         let mut p = SoopProtocol::new("bj".into(), true);
         feed(&mut p, &frame(BALLOON, &["bj", "u1", "닉", "5"]));
