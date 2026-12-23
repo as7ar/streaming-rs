@@ -1,0 +1,35 @@
+[package]
+name = "streaming-rs"
+description = "One crate for CHZZK, SOOP, Toonation, Weflab, YouTube Live and Twitch, selected by features"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/streaming-rs"
+keywords = ["streaming", "chat", "donation", "chzzk", "twitch"]
+categories = ["api-bindings", "asynchronous"]
+license = "MIT"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+streaming-core-rs.workspace = true
+chzzk-rs = { workspace = true, optional = true }
+soop-rs = { workspace = true, optional = true }
+toonation-rs = { workspace = true, optional = true }
+weflab-rs = { workspace = true, optional = true }
+youtube-live-rs = { workspace = true, optional = true }
+twitch-live-rs = { workspace = true, optional = true }
+
+[features]
+default = []
+chzzk = ["dep:chzzk-rs"]
+soop = ["dep:soop-rs"]
+toonation = ["dep:toonation-rs"]
+weflab = ["dep:weflab-rs"]
+youtube = ["dep:youtube-live-rs"]
+twitch = ["dep:twitch-live-rs"]
+full = ["chzzk", "soop", "toonation", "weflab", "youtube", "twitch"]

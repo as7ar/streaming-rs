@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="EMPTY_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/crates/chzzk-rs/examples" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/chzzk-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/chzzk-rs/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/soop-rs/examples" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/soop-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/streaming-core-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/streaming-core-rs/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/streaming-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/toonation-rs/examples" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/toonation-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/twitch-live-rs/examples" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/twitch-live-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/weflab-rs/examples" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/weflab-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/youtube-live-rs/examples" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/youtube-live-rs/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/youtube-live-rs/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/tools/doctests/src" isTestSource="false" />
+      <excludeFolder url="file://$MODULE_DIR$/target" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

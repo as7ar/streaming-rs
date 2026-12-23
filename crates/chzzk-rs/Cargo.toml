@@ -1,0 +1,39 @@
+[package]
+name = "chzzk-rs"
+description = "Unofficial CHZZK (치지직) client: REST, OAuth, chat and session events"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/chzzk-rs"
+keywords = ["chzzk", "streaming", "chat", "donation", "naver"]
+categories = ["api-bindings", "asynchronous"]
+license = "MIT"
+
+[dependencies]
+streaming-core-rs.workspace = true
+chrono.workspace = true
+futures-util.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+url.workspace = true
+getrandom = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+wiremock = "0.6"
+
+[features]
+default = ["chat", "session", "oauth-login"]
+chat = []
+session = []
+oauth-login = ["dep:getrandom"]
+
+
+[[example]]
+name = "chzzk_chat"
+required-features = ["chat"]

@@ -1,0 +1,30 @@
+[package]
+name = "toonation-rs"
+description = "Unofficial Toonation (투네이션) donation alert client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/toonation-rs"
+keywords = ["toonation", "streaming", "donation"]
+categories = ["api-bindings", "asynchronous"]
+license = "MIT"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+streaming-core-rs.workspace = true
+regex.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+headless_chrome = { version = "1", optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+
+[features]
+browser = ["dep:headless_chrome"]

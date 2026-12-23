@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "tools/doctests"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["mrjimin"]
+repository = "https://github.com/mrjimin/streaming-rs"
+
+[workspace.dependencies]
+streaming-core-rs = { path = "crates/streaming-core-rs", version = "0.1.0" }
+chzzk-rs = { path = "crates/chzzk-rs", version = "0.1.0" }
+soop-rs = { path = "crates/soop-rs", version = "0.1.0" }
+toonation-rs = { path = "crates/toonation-rs", version = "0.1.0" }
+weflab-rs = { path = "crates/weflab-rs", version = "0.1.0" }
+youtube-live-rs = { path = "crates/youtube-live-rs", version = "0.1.0" }
+twitch-live-rs = { path = "crates/twitch-live-rs", version = "0.1.0" }
+
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+futures-util = { version = "0.3", features = ["sink"] }
+getrandom = "0.4.4"
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "form", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "macros", "sync", "time", "net", "io-util"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
+url = "2"

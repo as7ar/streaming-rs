@@ -1,0 +1,22 @@
+[package]
+name = "soop-rs"
+description = "Unofficial SOOP (숲) chat and donation client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/soop-rs"
+keywords = ["soop", "afreecatv", "streaming", "chat", "donation"]
+categories = ["api-bindings", "asynchronous"]
+license = "MIT"
+
+[dependencies]
+streaming-core-rs.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }

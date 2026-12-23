@@ -1,0 +1,25 @@
+[package]
+name = "streaming-core-rs"
+description = "Shared reconnecting connection, events and errors for the streaming-rs crates"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/streaming-core-rs"
+keywords = ["streaming", "websocket", "reconnect", "chat"]
+categories = ["api-bindings", "asynchronous"]
+license = "MIT"
+
+[dependencies]
+futures-util.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread"] }

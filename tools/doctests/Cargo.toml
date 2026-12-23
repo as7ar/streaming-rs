@@ -1,0 +1,9 @@
+[package]
+name = "doctests"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[dependencies]
+streaming-rs = { path = "../../crates/streaming-rs", features = ["full"] }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
