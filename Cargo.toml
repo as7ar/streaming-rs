@@ -11,6 +11,7 @@ repository = "https://github.com/mrjimin/streaming-rs"
 
 [workspace.dependencies]
 streaming-core-rs = { path = "crates/streaming-core-rs", version = "0.1.0" }
+cime-rs = { path = "crates/cime-rs", version = "0.1.0" }
 chzzk-rs = { path = "crates/chzzk-rs", version = "0.1.0" }
 soop-rs = { path = "crates/soop-rs", version = "0.1.0" }
 toonation-rs = { path = "crates/toonation-rs", version = "0.1.0" }
