@@ -1,8 +1,8 @@
 #![doc = include_str!("../README.md")]
 
-use std::{convert::Infallible, time::Duration};
 use chrono::{DateTime, Utc};
 use serde_json::{Value, json};
+use std::{convert::Infallible, time::Duration};
 pub use streaming_core_rs::{Connection, Error, Event, Result};
 use streaming_core_rs::{Context, Control};
 
@@ -62,11 +62,19 @@ impl YouTube {
     }
 
     async fn watch(&self, video_id: &str) -> Result<String> {
-        let response = self.http.get(format!("{}/watch", self.base))
-            .query(&[("v", video_id), ("hl", "en")]).send().await?;
+        let response = self
+            .http
+            .get(format!("{}/watch", self.base))
+            .query(&[("v", video_id), ("hl", "en")])
+            .send()
+            .await?;
         let status = response.status().as_u16();
         if status != 200 {
-            return Err(Error::Api { status, code: None, message: "watch page request failed".into() });
+            return Err(Error::Api {
+                status,
+                code: None,
+                message: "watch page request failed".into(),
+            });
         }
         Ok(response.text().await?)
     }
@@ -76,12 +84,14 @@ impl YouTube {
         let player = extract_json(&page, "ytInitialPlayerResponse")
             .ok_or_else(|| Error::Parse("missing player response".into()))?;
         let details = &player["videoDetails"];
-        let channel_id = details["channelId"].as_str()
+        let channel_id = details["channelId"]
+            .as_str()
             .ok_or_else(|| Error::NotFound(format!("video does not exist: {video_id}")))?;
         let initial = extract_json(&page, "ytInitialData").unwrap_or(Value::Null);
         let count = find_key(&initial, "videoOwnerRenderer")
             .and_then(|v| v.get("subscriberCountText"))
-            .map(runs_text).and_then(|s| subscriber_count(&s));
+            .map(runs_text)
+            .and_then(|s| subscriber_count(&s));
         Ok(ChannelInfo {
             channel_id: channel_id.into(),
             name: details["author"].as_str().unwrap_or_default().into(),
@@ -95,8 +105,11 @@ impl YouTube {
     }
 
     /// include_history가 true면 첫 응답에 포함된 메시지도 수신.
-    pub async fn connect_with(&self, video_id: impl Into<String>, include_history: bool)
-        -> Result<Connection<YouTubeEvent>> {
+    pub async fn connect_with(
+        &self,
+        video_id: impl Into<String>,
+        include_history: bool,
+    ) -> Result<Connection<YouTubeEvent>> {
         let (client, video_id) = (self.clone(), video_id.into());
         Connection::spawn(move |context| poll(client, video_id, include_history, context)).await
     }
@@ -104,10 +117,13 @@ impl YouTube {
 
 // JSON 문자열 내부의 중괄호와 이스케이프는 serde가 처리하도록 함.
 fn extract_json(page: &str, name: &str) -> Option<Value> {
-    for marker in [format!("{name} ="), format!("{name}="), format!("\"{name}\":"), name.to_owned()] {
+    for marker in [format!("{name} ="), format!("{name}="), format!("\"{name}\":"), name.to_owned()]
+    {
         for (i, _) in page.match_indices(&marker) {
             let rest = page[i + marker.len()..].trim_start();
-            if let Some(Ok(value)) = serde_json::Deserializer::from_str(rest).into_iter::<Value>().next() {
+            if let Some(Ok(value)) =
+                serde_json::Deserializer::from_str(rest).into_iter::<Value>().next()
+            {
                 return Some(value);
             }
         }
@@ -116,7 +132,9 @@ fn extract_json(page: &str, name: &str) -> Option<Value> {
 }
 
 fn find_key<'a>(value: &'a Value, key: &str) -> Option<&'a Value> {
-    if let Some(found) = value.get(key) { return Some(found); }
+    if let Some(found) = value.get(key) {
+        return Some(found);
+    }
     match value {
         Value::Object(map) => map.values().find_map(|v| find_key(v, key)),
         Value::Array(items) => items.iter().find_map(|v| find_key(v, key)),
@@ -125,18 +143,25 @@ fn find_key<'a>(value: &'a Value, key: &str) -> Option<&'a Value> {
 }
 
 fn runs_text(value: &Value) -> String {
-    if let Some(s) = value["simpleText"].as_str() { return s.into(); }
-    value["runs"].as_array().into_iter().flatten()
-        .map(|r| r["text"].as_str().or_else(|| r["emoji"]["shortcuts"][0].as_str()).unwrap_or_default())
+    if let Some(s) = value["simpleText"].as_str() {
+        return s.into();
+    }
+    value["runs"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|r| {
+            r["text"].as_str().or_else(|| r["emoji"]["shortcuts"][0].as_str()).unwrap_or_default()
+        })
         .collect()
 }
 
 fn subscriber_count(s: &str) -> Option<u64> {
     let n = s.split_whitespace().next()?.replace(',', "");
     let (num, multiplier) = match n.chars().last()? {
-        'K' => (&n[..n.len()-1], 1_000.0),
-        'M' => (&n[..n.len()-1], 1_000_000.0),
-        'B' => (&n[..n.len()-1], 1_000_000_000.0),
+        'K' => (&n[..n.len() - 1], 1_000.0),
+        'M' => (&n[..n.len() - 1], 1_000_000.0),
+        'B' => (&n[..n.len() - 1], 1_000_000_000.0),
         _ => (n.as_str(), 1.0),
     };
     num.parse::<f64>().ok().map(|v| (v * multiplier) as u64)
@@ -144,10 +169,15 @@ fn subscriber_count(s: &str) -> Option<u64> {
 
 fn continuation(renderer: &Value) -> Option<(String, Duration)> {
     for item in renderer["continuations"].as_array()? {
-        for key in ["timedContinuationData", "invalidationContinuationData", "reloadContinuationData"] {
+        for key in
+            ["timedContinuationData", "invalidationContinuationData", "reloadContinuationData"]
+        {
             let data = &item[key];
             if let Some(token) = data["continuation"].as_str() {
-                return Some((token.into(), Duration::from_millis(data["timeoutMs"].as_u64().unwrap_or(5000).max(1000))));
+                return Some((
+                    token.into(),
+                    Duration::from_millis(data["timeoutMs"].as_u64().unwrap_or(5000).max(1000)),
+                ));
             }
         }
     }
@@ -170,25 +200,34 @@ fn session(page: &str) -> Result<Session> {
         .ok_or_else(|| Error::NotLive("live chat continuation is unavailable".into()))?;
     let config = extract_json(page, "ytcfg.set(")
         .ok_or_else(|| Error::Parse("missing YouTube configuration".into()))?;
-    let key = config["INNERTUBE_API_KEY"].as_str()
+    let key = config["INNERTUBE_API_KEY"]
+        .as_str()
         .ok_or_else(|| Error::Parse("missing InnerTube key".into()))?;
-    let version = config["INNERTUBE_CONTEXT"]["client"]["clientVersion"].as_str()
+    let version = config["INNERTUBE_CONTEXT"]["client"]["clientVersion"]
+        .as_str()
         .or_else(|| config["INNERTUBE_CLIENT_VERSION"].as_str())
         .ok_or_else(|| Error::Parse("missing InnerTube client version".into()))?;
     Ok(Session {
-        key: key.into(), client_version: version.into(),
+        key: key.into(),
+        client_version: version.into(),
         client_name: config["INNERTUBE_CONTEXT_CLIENT_NAME"].as_u64().unwrap_or(1).to_string(),
         token,
     })
 }
 
-async fn poll(client: YouTube, video_id: String, include_history: bool,
-    mut context: Context<YouTubeEvent, Infallible>) {
+async fn poll(
+    client: YouTube,
+    video_id: String,
+    include_history: bool,
+    mut context: Context<YouTubeEvent, Infallible>,
+) {
     let page = match client.watch(&video_id).await {
-        Ok(page) => page, Err(e) => return context.fail(e),
+        Ok(page) => page,
+        Err(e) => return context.fail(e),
     };
     let mut session = match session(&page) {
-        Ok(session) => session, Err(e) => return context.fail(e),
+        Ok(session) => session,
+        Err(e) => return context.fail(e),
     };
     let mut first = true;
     let mut backoff = Duration::from_secs(5);
@@ -202,15 +241,23 @@ async fn poll(client: YouTube, video_id: String, include_history: bool,
                 "continuation": session.token
             })).send().await;
         let result: Result<Value> = match response {
-            Ok(response) if response.status().is_success() => response.json().await.map_err(Into::into),
-            Ok(response) => Err(Error::Api { status: response.status().as_u16(), code: None, message: "live chat request failed".into() }),
+            Ok(response) if response.status().is_success() => {
+                response.json().await.map_err(Into::into)
+            }
+            Ok(response) => Err(Error::Api {
+                status: response.status().as_u16(),
+                code: None,
+                message: "live chat request failed".into(),
+            }),
             Err(e) => Err(e.into()),
         };
         let wait = match result {
             Ok(body) => {
                 let Some(renderer) = find_key(&body, "liveChatContinuation") else {
                     let error = Error::Parse("missing live chat continuation".into());
-                    if first { return context.fail(error); }
+                    if first {
+                        return context.fail(error);
+                    }
                     context.emit(Event::Error(error));
                     break;
                 };
@@ -234,10 +281,14 @@ async fn poll(client: YouTube, video_id: String, include_history: bool,
                 wait
             }
             Err(error) => {
-                if first { return context.fail(error); }
+                if first {
+                    return context.fail(error);
+                }
                 let fatal = matches!(&error, Error::Api { status: 400 | 401 | 403 | 404, .. });
                 context.emit(Event::Error(error));
-                if fatal { break; }
+                if fatal {
+                    break;
+                }
                 let wait = backoff;
                 backoff = (backoff * 2).min(Duration::from_secs(60));
                 wait
@@ -250,29 +301,50 @@ async fn poll(client: YouTube, video_id: String, include_history: bool,
             }
         }
     }
-    context.emit(Event::Disconnected { reason: Some("closed or broadcast ended".into()), will_reconnect: false });
+    context.emit(Event::Disconnected {
+        reason: Some("closed or broadcast ended".into()),
+        will_reconnect: false,
+    });
 }
 
 fn parse_message(item: &Value, video_id: &str) -> Option<YouTubeEvent> {
     let (kind, data) = [
-        "liveChatTextMessageRenderer", "liveChatPaidMessageRenderer",
-        "liveChatPaidStickerRenderer", "liveChatMembershipItemRenderer",
-    ].into_iter().find_map(|key| item.get(key).map(|v| (key, v)))?;
+        "liveChatTextMessageRenderer",
+        "liveChatPaidMessageRenderer",
+        "liveChatPaidStickerRenderer",
+        "liveChatMembershipItemRenderer",
+    ]
+    .into_iter()
+    .find_map(|key| item.get(key).map(|v| (key, v)))?;
     let text = |key: &str| data[key].as_str().unwrap_or_default().to_owned();
     let message = Message {
         id: text("id"),
-        author: Author { name: runs_text(&data["authorName"]), channel_id: text("authorExternalChannelId") },
-        published_at: data["timestampUsec"].as_str()
-            .and_then(|s| s.parse::<i64>().ok()).and_then(DateTime::<Utc>::from_timestamp_micros),
-        video_id: video_id.into(), raw: item.clone(),
+        author: Author {
+            name: runs_text(&data["authorName"]),
+            channel_id: text("authorExternalChannelId"),
+        },
+        published_at: data["timestampUsec"]
+            .as_str()
+            .and_then(|s| s.parse::<i64>().ok())
+            .and_then(DateTime::<Utc>::from_timestamp_micros),
+        video_id: video_id.into(),
+        raw: item.clone(),
     };
     let content = runs_text(&data["message"]);
     Some(match kind {
         "liveChatTextMessageRenderer" => YouTubeEvent::Chat { message, text: content },
-        "liveChatPaidMessageRenderer" => YouTubeEvent::SuperChat { message, amount: runs_text(&data["purchaseAmountText"]), comment: content },
+        "liveChatPaidMessageRenderer" => YouTubeEvent::SuperChat {
+            message,
+            amount: runs_text(&data["purchaseAmountText"]),
+            comment: content,
+        },
         "liveChatPaidStickerRenderer" => YouTubeEvent::SuperSticker {
-            message, amount: runs_text(&data["purchaseAmountText"]),
-            sticker_id: data["sticker"]["accessibility"]["accessibilityData"]["label"].as_str().unwrap_or_default().into(),
+            message,
+            amount: runs_text(&data["purchaseAmountText"]),
+            sticker_id: data["sticker"]["accessibility"]["accessibilityData"]["label"]
+                .as_str()
+                .unwrap_or_default()
+                .into(),
         },
         _ => YouTubeEvent::Membership { message, text: runs_text(&data["headerSubtext"]) },
     })
@@ -297,12 +369,16 @@ mod tests {
             "id":"1", "authorName":{"simpleText":"name"}, "authorExternalChannelId":"channel",
             "timestampUsec":"1767225600000000", "message":{"runs":[{"text":"hi "},{"emoji":{"shortcuts":[":wave:"]}}]}
         }});
-        let Some(YouTubeEvent::Chat { message, text }) = parse_message(&item, "v") else { panic!() };
+        let Some(YouTubeEvent::Chat { message, text }) = parse_message(&item, "v") else {
+            panic!()
+        };
         assert_eq!(text, "hi :wave:");
         assert_eq!(message.author.channel_id, "channel");
         assert!(message.published_at.is_some());
         let paid = json!({"liveChatPaidMessageRenderer":{"purchaseAmountText":{"simpleText":"₩1,000"},"message":{"runs":[{"text":"hello"}]}}});
-        assert!(matches!(parse_message(&paid, "v"), Some(YouTubeEvent::SuperChat { amount, comment, .. }) if amount == "₩1,000" && comment == "hello"));
+        assert!(
+            matches!(parse_message(&paid, "v"), Some(YouTubeEvent::SuperChat { amount, comment, .. }) if amount == "₩1,000" && comment == "hello")
+        );
         assert!(parse_message(&json!({"unknown":{}}), "v").is_none());
     }
 

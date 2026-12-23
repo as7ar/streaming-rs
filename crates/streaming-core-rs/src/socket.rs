@@ -5,7 +5,14 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use futures_util::{SinkExt, StreamExt};
 use tokio::time::{Instant, MissedTickBehavior, interval, sleep, timeout};
-use tokio_tungstenite::{connect_async, tungstenite::{Message, client::IntoClientRequest, http::{header::SEC_WEBSOCKET_PROTOCOL, HeaderValue}}};
+use tokio_tungstenite::{
+    connect_async,
+    tungstenite::{
+        Message,
+        client::IntoClientRequest,
+        http::{HeaderValue, header::SEC_WEBSOCKET_PROTOCOL},
+    },
+};
 
 use crate::{Connection, Context, Control, Error, Event, Result};
 
@@ -52,7 +59,9 @@ pub trait Protocol: Send + 'static {
     fn url(&mut self) -> impl Future<Output = Result<String>> + Send;
 
     /// 서버가 요구하는 WebSocket 서브프로토콜
-    fn subprotocol(&self) -> Option<&'static str> { None }
+    fn subprotocol(&self) -> Option<&'static str> {
+        None
+    }
 
     fn on_open(&mut self, _actions: &mut Actions<Self::Message>) {}
 
@@ -193,10 +202,9 @@ async fn session<P: Protocol>(
             let url = protocol.url().await?;
             let mut request = url.into_client_request()?;
             if let Some(subprotocol) = protocol.subprotocol() {
-                request.headers_mut().insert(
-                    SEC_WEBSOCKET_PROTOCOL,
-                    HeaderValue::from_static(subprotocol),
-                );
+                request
+                    .headers_mut()
+                    .insert(SEC_WEBSOCKET_PROTOCOL, HeaderValue::from_static(subprotocol));
             }
             let (socket, _) = connect_async(request).await?;
             Ok::<_, Error>(socket)

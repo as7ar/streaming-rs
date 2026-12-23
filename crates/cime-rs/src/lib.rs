@@ -3,7 +3,7 @@
 use std::convert::Infallible;
 use std::time::Duration;
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use streaming_core_rs::socket::{self, Actions, Options, Protocol};
 pub use streaming_core_rs::{Connection, Error, Event, Result};
 
@@ -54,7 +54,11 @@ pub struct Builder {
 }
 
 impl Builder {
-    pub fn credentials(mut self, client_id: impl Into<String>, client_secret: impl Into<String>) -> Self {
+    pub fn credentials(
+        mut self,
+        client_id: impl Into<String>,
+        client_secret: impl Into<String>,
+    ) -> Self {
         self.credentials = Some((client_id.into(), client_secret.into()));
         self
     }
@@ -137,16 +141,22 @@ async fn json_response(response: reqwest::Response) -> Result<Value> {
 impl CimeProtocol {
     async fn refresh(&mut self) -> Result<()> {
         let Some((id, secret)) = &self.credentials else {
-            return Err(Error::MissingAuth("CIME client credentials are required to refresh tokens".into()));
+            return Err(Error::MissingAuth(
+                "CIME client credentials are required to refresh tokens".into(),
+            ));
         };
         if self.tokens.refresh.is_empty() {
             return Err(Error::MissingAuth("CIME refresh token is missing".into()));
         }
-        let response = self.client.post(format!("{}/auth/v1/token", self.base))
+        let response = self
+            .client
+            .post(format!("{}/auth/v1/token", self.base))
             .json(&json!({
                 "grantType": "refresh_token", "clientId": id,
                 "clientSecret": secret, "refreshToken": self.tokens.refresh
-            })).send().await?;
+            }))
+            .send()
+            .await?;
         let body = json_response(response).await?;
         let access = text(&body["content"]["accessToken"]);
         let refresh = text(&body["content"]["refreshToken"]);
@@ -175,7 +185,9 @@ impl Protocol for CimeProtocol {
         let body = json_response(response).await?;
         let url = text(&body["content"]["url"]);
         let parsed = url::Url::parse(&url).map_err(|e| Error::Parse(e.to_string()))?;
-        self.session_key = parsed.query_pairs().find(|(k, _)| k == "sessionKey")
+        self.session_key = parsed
+            .query_pairs()
+            .find(|(k, _)| k == "sessionKey")
             .map(|(_, v)| v.into_owned())
             .ok_or_else(|| Error::Parse("CIME session key missing".into()))?;
         Ok(url)
@@ -194,14 +206,18 @@ impl Protocol for CimeProtocol {
         let mut errors = Vec::new();
         let mut accepted = 0;
         for kind in &self.kinds {
-            let response = self.client
+            let response = self
+                .client
                 .post(format!("{}/open/v1/sessions/events/subscribe/{}", self.base, kind))
                 .query(&[("sessionKey", &self.session_key)])
                 .bearer_auth(&self.tokens.access)
-                .send().await?;
+                .send()
+                .await?;
             match json_response(response).await {
                 Ok(_) => accepted += 1,
-                Err(Error::Api { status: 403, message, .. }) if message.contains("Insufficient scope") => {
+                Err(Error::Api { status: 403, message, .. })
+                    if message.contains("Insufficient scope") =>
+                {
                     errors.push(Error::Api { status: 403, code: None, message });
                 }
                 Err(error) => return Err(error),
@@ -219,19 +235,27 @@ impl Protocol for CimeProtocol {
         let channel_id = text(&data["channelId"]);
         let event = match body["event"].as_str() {
             Some("CHAT") => CimeEvent::Chat {
-                channel_id, sender_id: text(&data["senderChannelId"]),
-                nickname: text(&data["profile"]["nickname"]), message: text(&data["content"]),
+                channel_id,
+                sender_id: text(&data["senderChannelId"]),
+                nickname: text(&data["profile"]["nickname"]),
+                message: text(&data["content"]),
                 time: text(&data["messageTime"]),
             },
             Some("DONATION") => CimeEvent::Donation {
-                channel_id, sender_id: text(&data["donatorChannelId"]),
-                nickname: text(&data["donatorNickname"]), donation_type: text(&data["donationType"]),
-                amount: number(&data["payAmountNumber"]), message: text(&data["donationText"]),
+                channel_id,
+                sender_id: text(&data["donatorChannelId"]),
+                nickname: text(&data["donatorNickname"]),
+                donation_type: text(&data["donationType"]),
+                amount: number(&data["payAmountNumber"]),
+                message: text(&data["donationText"]),
             },
             Some("SUBSCRIPTION") => CimeEvent::Subscription {
-                channel_id, sender_id: text(&data["subscriberChannelId"]),
-                nickname: text(&data["subscriberChannelName"]), month: number(&data["month"]),
-                tier: number(&data["tierNo"]), tier_name: text(&data["tierName"]),
+                channel_id,
+                sender_id: text(&data["subscriberChannelId"]),
+                nickname: text(&data["subscriberChannelName"]),
+                month: number(&data["month"]),
+                tier: number(&data["tierNo"]),
+                tier_name: text(&data["tierName"]),
                 message: text(&data["subscriptionText"]),
             },
             _ => return Ok(()),

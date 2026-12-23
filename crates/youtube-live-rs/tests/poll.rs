@@ -7,17 +7,24 @@ const PAGE: &str = r#"ytcfg.set({"INNERTUBE_API_KEY":"key","INNERTUBE_CONTEXT":{
 
 async fn server() -> MockServer {
     let server = MockServer::start().await;
-    Mock::given(method("GET")).and(path("/watch")).and(query_param("v", "v"))
+    Mock::given(method("GET"))
+        .and(path("/watch"))
+        .and(query_param("v", "v"))
         .respond_with(ResponseTemplate::new(200).set_body_string(PAGE))
-        .mount(&server).await;
-    Mock::given(method("POST")).and(path("/youtubei/v1/live_chat/get_live_chat")).and(query_param("key", "key"))
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/youtubei/v1/live_chat/get_live_chat"))
+        .and(query_param("key", "key"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
             "continuationContents":{"liveChatContinuation":{"actions":[
                 {"addChatItemAction":{"item":{"liveChatTextMessageRenderer":{
                     "id":"1","authorName":{"simpleText":"n"},"message":{"runs":[{"text":"hi"}]}
                 }}}}
             ],"continuations":[]}}
-        }))).mount(&server).await;
+        })))
+        .mount(&server)
+        .await;
     server
 }
 
@@ -27,7 +34,9 @@ async fn polls_and_ends() {
     let youtube = YouTube::new().unwrap().base_url(server.uri());
     let mut chat = youtube.connect_with("v", true).await.unwrap();
     assert!(matches!(chat.next().await, Some(Event::Connected { .. })));
-    assert!(matches!(chat.next().await, Some(Event::Message(YouTubeEvent::Chat { text, .. })) if text == "hi"));
+    assert!(
+        matches!(chat.next().await, Some(Event::Message(YouTubeEvent::Chat { text, .. })) if text == "hi")
+    );
     assert!(matches!(chat.next().await, Some(Event::Disconnected { will_reconnect: false, .. })));
     assert!(chat.next().await.is_none());
 }
@@ -44,8 +53,10 @@ async fn skips_history_by_default() {
 #[tokio::test]
 async fn unavailable_chat_fails_on_connect() {
     let server = MockServer::start().await;
-    Mock::given(path("/watch")).respond_with(ResponseTemplate::new(200)
-        .set_body_string("ytInitialData = {}")).mount(&server).await;
+    Mock::given(path("/watch"))
+        .respond_with(ResponseTemplate::new(200).set_body_string("ytInitialData = {}"))
+        .mount(&server)
+        .await;
     let youtube = YouTube::new().unwrap().base_url(server.uri());
     assert!(matches!(youtube.connect("v").await, Err(youtube_live_rs::Error::NotLive(_))));
 }
