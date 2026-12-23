@@ -1,6 +1,6 @@
 # chzzk-rs
 
-[English](README.md) · **한국어**
+[English](README.md) · [한국어](README.ko.md)
 
 <a href="https://crates.io/crates/chzzk-rs"><img src="https://img.shields.io/crates/v/chzzk-rs?color=CE422B&logo=rust&logoColor=white" alt="crates.io"></a>
 <a href="https://docs.rs/chzzk-rs"><img src="https://img.shields.io/docsrs/chzzk-rs?label=docs.rs&logo=docsdotrs&logoColor=white" alt="docs.rs"></a>

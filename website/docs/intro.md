@@ -10,6 +10,7 @@ Rust libraries for receiving live chat and donations from streaming platforms. E
 | Crate | Feature | Receives |
 | --- | --- | --- |
 | [`chzzk-rs`](platforms/chzzk.md) | `chzzk` | CHZZK chat, donations, subscriptions, REST, OAuth |
+| [`cime-rs`](platforms/cime.md) | `cime` | CIME chat, donations, subscriptions |
 | [`soop-rs`](platforms/soop.md) | `soop` | SOOP chat, balloons |
 | [`toonation-rs`](platforms/toonation.md) | `toonation` | Toonation donations |
 | [`weflab-rs`](platforms/weflab.md) | `weflab` | Weflab donations |

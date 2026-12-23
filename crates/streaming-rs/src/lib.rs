@@ -6,6 +6,8 @@
 
 #[cfg(feature = "chzzk")]
 pub use chzzk_rs as chzzk;
+#[cfg(feature = "cime")]
+pub use cime_rs as cime;
 #[cfg(feature = "soop")]
 pub use soop_rs as soop;
 #[cfg(feature = "toonation")]

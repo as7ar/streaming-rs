@@ -1,6 +1,20 @@
 # cime-rs
 
-CIME 채팅, 후원, 구독 이벤트를 수신하는 비공식 클라이언트입니다.
+[English](README.md) · [한국어](README.ko.md)
+
+<a href="https://crates.io/crates/cime-rs"><img src="https://img.shields.io/crates/v/cime-rs?color=CE422B&logo=rust&logoColor=white" alt="crates.io"></a>
+<a href="https://docs.rs/cime-rs"><img src="https://img.shields.io/docsrs/cime-rs?label=docs.rs&logo=docsdotrs&logoColor=white" alt="docs.rs"></a>
+<a href="https://mrjimin.github.io/streaming-rs/platforms/cime/"><img src="https://img.shields.io/badge/Guide-read-B7410E" alt="Guide"></a>
+
+Receives CIME chat, donations and subscriptions.
+
+Part of [streaming-rs](https://github.com/mrjimin/streaming-rs). Unofficial library.
+
+```toml
+[dependencies]
+cime-rs = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+```
 
 ```rust,no_run
 use cime_rs::{Cime, Event};
@@ -9,16 +23,17 @@ use cime_rs::{Cime, Event};
 async fn main() -> cime_rs::Result<()> {
     let mut connection = Cime::builder("access_token", "refresh_token")
         .credentials("client_id", "client_secret")
-        .connect().await?;
+        .on_tokens(|_tokens| { /* save _tokens.access, _tokens.refresh */ })
+        .connect()
+        .await?;
+
     while let Some(event) = connection.next().await {
-        match event {
-            Event::Message(message) => println!("{message:?}"),
-            other => println!("{other:?}"),
+        if let Event::Message(message) = event {
+            println!("{message:?}");
         }
     }
     Ok(())
 }
 ```
 
-토큰이 갱신되면 `CimeEvent::TokensRefreshed`로 새 토큰을 전달합니다.
-`events`로 구독할 이벤트 종류를 지정할 수 있습니다. 기본값은 CHAT, DONATION, SUBSCRIPTION입니다.
+Needs an access token, refresh token, Client ID and Client Secret. A refresh token works only once, so store the new pair in `on_tokens`.

@@ -1,6 +1,6 @@
 # streaming-rs
 
-**English** · [한국어](README.ko.md)
+[English](README.md) · [한국어](README.ko.md)
 
 <a href="https://crates.io/crates/streaming-rs"><img src="https://img.shields.io/crates/v/streaming-rs?color=CE422B&logo=rust&logoColor=white" alt="crates.io"></a>
 <a href="https://docs.rs/streaming-rs"><img src="https://img.shields.io/docsrs/streaming-rs?label=docs.rs&logo=docsdotrs&logoColor=white" alt="docs.rs"></a>

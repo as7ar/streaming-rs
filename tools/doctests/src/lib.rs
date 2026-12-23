@@ -8,6 +8,8 @@ mod quick_start {}
 mod chzzk_openapi {}
 #[doc = include_str!("../../../website/i18n/ko/docusaurus-plugin-content-docs/current/platforms/chzzk.md")]
 mod chzzk {}
+#[doc = include_str!("../../../website/i18n/ko/docusaurus-plugin-content-docs/current/platforms/cime.md")]
+mod cime {}
 #[doc = include_str!("../../../website/i18n/ko/docusaurus-plugin-content-docs/current/platforms/soop.md")]
 mod soop {}
 #[doc = include_str!("../../../website/i18n/ko/docusaurus-plugin-content-docs/current/platforms/toonation.md")]
@@ -30,6 +32,8 @@ mod en_quick_start {}
 mod en_chzzk_openapi {}
 #[doc = include_str!("../../../website/docs/platforms/chzzk.md")]
 mod en_chzzk {}
+#[doc = include_str!("../../../website/docs/platforms/cime.md")]
+mod en_cime {}
 #[doc = include_str!("../../../website/docs/platforms/soop.md")]
 mod en_soop {}
 #[doc = include_str!("../../../website/docs/platforms/toonation.md")]

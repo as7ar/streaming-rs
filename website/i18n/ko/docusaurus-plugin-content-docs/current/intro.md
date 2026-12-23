@@ -10,6 +10,7 @@ slug: /intro
 | 크레이트 | feature | 받는 것 |
 | --- | --- | --- |
 | [`chzzk-rs`](platforms/chzzk.md) | `chzzk` | 치지직 채팅, 후원, 구독, REST, OAuth |
+| [`cime-rs`](platforms/cime.md) | `cime` | 씨미 채팅, 후원, 구독 |
 | [`soop-rs`](platforms/soop.md) | `soop` | SOOP 채팅, 별풍선 |
 | [`toonation-rs`](platforms/toonation.md) | `toonation` | 투네이션 후원 |
 | [`weflab-rs`](platforms/weflab.md) | `weflab` | 위플랩 후원 |

@@ -21,6 +21,7 @@
 | Crate | Feature | Contents | Links |
 | --- | --- | --- | --- |
 | [`chzzk-rs`](https://mrjimin.github.io/streaming-rs/platforms/chzzk/) | `chzzk` | CHZZK chat, sessions, REST, OAuth | [crates.io](https://crates.io/crates/chzzk-rs) · [docs.rs](https://docs.rs/chzzk-rs) |
+| [`cime-rs`](https://mrjimin.github.io/streaming-rs/platforms/cime/) | `cime` | CIME chat, donations, subscriptions | [crates.io](https://crates.io/crates/cime-rs) · [docs.rs](https://docs.rs/cime-rs) |
 | [`soop-rs`](https://mrjimin.github.io/streaming-rs/platforms/soop/) | `soop` | SOOP chat, balloons | [crates.io](https://crates.io/crates/soop-rs) · [docs.rs](https://docs.rs/soop-rs) |
 | [`toonation-rs`](https://mrjimin.github.io/streaming-rs/platforms/toonation/) | `toonation` | Toonation donations | [crates.io](https://crates.io/crates/toonation-rs) · [docs.rs](https://docs.rs/toonation-rs) |
 | [`weflab-rs`](https://mrjimin.github.io/streaming-rs/platforms/weflab/) | `weflab` | Weflab donations | [crates.io](https://crates.io/crates/weflab-rs) · [docs.rs](https://docs.rs/weflab-rs) |
@@ -55,6 +56,10 @@ async fn main() -> streaming_rs::Result<()> {
     Ok(())
 }
 ```
+
+## Reliability
+
+1,000,000 messages in a local load test of the connection layer: none lost. Messages sent while disconnected are not replayed. [Details](https://mrjimin.github.io/streaming-rs/concepts/reliability/)
 
 ## Development
 
