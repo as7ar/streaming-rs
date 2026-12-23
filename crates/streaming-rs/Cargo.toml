@@ -1,6 +1,6 @@
 [package]
 name = "streaming-rs"
-description = "One crate for CHZZK, SOOP, Toonation, Weflab, YouTube Live, Twitch and CIME, selected by features"
+description = "One crate for CHZZK, CIME, SOOP, Toonation, Weflab, YouTube Live and Twitch, selected by features"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -17,8 +17,8 @@ all-features = true
 
 [dependencies]
 streaming-core-rs.workspace = true
-cime-rs = { workspace = true, optional = true }
 chzzk-rs = { workspace = true, optional = true }
+cime-rs = { workspace = true, optional = true }
 soop-rs = { workspace = true, optional = true }
 toonation-rs = { workspace = true, optional = true }
 weflab-rs = { workspace = true, optional = true }
@@ -27,11 +27,11 @@ twitch-live-rs = { workspace = true, optional = true }
 
 [features]
 default = []
-cime = ["dep:cime-rs"]
 chzzk = ["dep:chzzk-rs"]
+cime = ["dep:cime-rs"]
 soop = ["dep:soop-rs"]
 toonation = ["dep:toonation-rs"]
 weflab = ["dep:weflab-rs"]
 youtube = ["dep:youtube-live-rs"]
 twitch = ["dep:twitch-live-rs"]
-full = ["cime", "chzzk", "soop", "toonation", "weflab", "youtube", "twitch"]
+full = ["chzzk", "cime", "soop", "toonation", "weflab", "youtube", "twitch"]

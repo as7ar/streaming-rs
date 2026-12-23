@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-crates=(streaming-core-rs chzzk-rs soop-rs toonation-rs weflab-rs youtube-live-rs twitch-live-rs streaming-rs)
+crates=(streaming-core-rs chzzk-rs cime-rs soop-rs toonation-rs weflab-rs youtube-live-rs twitch-live-rs streaming-rs)
 version=$(sed -n '/^\[workspace.package\]/,/^\[workspace.dependencies\]/s/^version = "\(.*\)"/\1/p' Cargo.toml)
 [ -n "$version" ] || { echo "버전을 찾을 수 없음" >&2; exit 1; }
 wait_seconds=${RATE_LIMIT_WAIT:-610}

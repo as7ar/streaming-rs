@@ -21,6 +21,7 @@
 | 크레이트 | feature | 내용 | 바로가기 |
 | --- | --- | --- | --- |
 | [`chzzk-rs`](https://mrjimin.github.io/streaming-rs/ko/platforms/chzzk/) | `chzzk` | 치지직 채팅, 세션, REST, OAuth | [crates.io](https://crates.io/crates/chzzk-rs) · [docs.rs](https://docs.rs/chzzk-rs) |
+| [`cime-rs`](https://mrjimin.github.io/streaming-rs/ko/platforms/cime/) | `cime` | 씨미 채팅, 후원, 구독 | [crates.io](https://crates.io/crates/cime-rs) · [docs.rs](https://docs.rs/cime-rs) |
 | [`soop-rs`](https://mrjimin.github.io/streaming-rs/ko/platforms/soop/) | `soop` | SOOP 채팅, 별풍선 | [crates.io](https://crates.io/crates/soop-rs) · [docs.rs](https://docs.rs/soop-rs) |
 | [`toonation-rs`](https://mrjimin.github.io/streaming-rs/ko/platforms/toonation/) | `toonation` | 투네이션 후원 | [crates.io](https://crates.io/crates/toonation-rs) · [docs.rs](https://docs.rs/toonation-rs) |
 | [`weflab-rs`](https://mrjimin.github.io/streaming-rs/ko/platforms/weflab/) | `weflab` | 위플랩 후원 | [crates.io](https://crates.io/crates/weflab-rs) · [docs.rs](https://docs.rs/weflab-rs) |
@@ -55,6 +56,10 @@ async fn main() -> streaming_rs::Result<()> {
     Ok(())
 }
 ```
+
+## 안정성
+
+연결 계층 로컬 부하 시험에서 1,000,000개 중 누락 0개. 끊긴 동안의 메시지는 다시 받지 못함. [자세히](https://mrjimin.github.io/streaming-rs/ko/concepts/reliability/)
 
 ## 개발
 

@@ -7,6 +7,7 @@ rust-version.workspace = true
 authors.workspace = true
 repository.workspace = true
 readme = "README.md"
+documentation = "https://docs.rs/cime-rs"
 license = "MIT"
 keywords = ["cime", "streaming", "chat", "donation"]
 categories = ["api-bindings", "asynchronous"]
@@ -19,4 +20,7 @@ tokio.workspace = true
 url.workspace = true
 
 [dev-dependencies]
+futures-util.workspace = true
 tokio = { workspace = true, features = ["rt-multi-thread"] }
+tokio-tungstenite.workspace = true
+wiremock = "0.6"

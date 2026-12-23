@@ -21,6 +21,7 @@ const same = (text: string): Record<Locale, string> => ({ en: text, ko: text });
 
 const PLATFORMS: Platform[] = [
   { name: { en: 'CHZZK', ko: '치지직' }, crate: 'chzzk-rs', summary: { en: 'Chat, donations, subscriptions, REST, OAuth', ko: '채팅, 후원, 구독, REST, OAuth' }, to: '/platforms/chzzk' },
+  { name: { en: 'CIME', ko: '씨미' }, crate: 'cime-rs', summary: { en: 'Chat, donations, subscriptions', ko: '채팅, 후원, 구독' }, to: '/platforms/cime' },
   { name: same('SOOP'), crate: 'soop-rs', summary: { en: 'Chat, balloons', ko: '채팅, 별풍선' }, to: '/platforms/soop' },
   { name: { en: 'Toonation', ko: '투네이션' }, crate: 'toonation-rs', summary: { en: 'Donation alerts', ko: '후원 알림' }, to: '/platforms/toonation' },
   { name: { en: 'Weflab', ko: '위플랩' }, crate: 'weflab-rs', summary: { en: 'Donation alerts', ko: '후원 알림' }, to: '/platforms/weflab' },
@@ -89,6 +90,9 @@ const EXAMPLES = [
             println!("{}: {}", m.nickname().unwrap_or("anonymous"), m.content);
         }
     }`) },
+  { label: 'CIME', code: simple('cime', 'Cime', `Cime::builder("access_token", "refresh_token")
+        .credentials("client_id", "client_secret")
+        .connect()`) },
   { label: 'SOOP', code: simple('soop', 'Soop', 'Soop::connect("streamer_id")') },
   { label: 'Toonation', code: simple('toonation', 'Toonation', 'Toonation::connect("alertbox_key")') },
   { label: 'Weflab', code: simple('weflab', 'Weflab', 'Weflab::connect("page_key")') },
