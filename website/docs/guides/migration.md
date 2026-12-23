@@ -11,7 +11,7 @@ title: Migration
 | `new SoopBuilder().setID(id).setListener(..).build(false)` | `Soop::connect(id).await?` |
 | `new ToonationBuilder().setKey(key).addListener(..).build()` | `Toonation::connect(key).await?` |
 | `new WeflabBuilder(key).addListener(..).build()` | `Weflab::connect(key).await?` |
-| `new YouTubeBuilder().setApiKey(k).setVideoId(v).build()` | `YouTube::new(k)?.connect(v).await?` |
+| `new YouTubeBuilder().setApiKey(k).setVideoId(v).build()` | `YouTube::new()?.connect(v).await?` |
 | `new TwitchBuilder()...build()` | `TwitchChat`, `TwitchEvents`, `Helix` |
 | `onDonation` on a listener | `Event::Message` from `next()` |
 

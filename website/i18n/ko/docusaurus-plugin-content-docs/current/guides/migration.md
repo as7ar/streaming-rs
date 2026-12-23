@@ -11,7 +11,7 @@ title: 옮겨 오기
 | `new SoopBuilder().setID(id).setListener(..).build(false)` | `Soop::connect(id).await?` |
 | `new ToonationBuilder().setKey(key).addListener(..).build()` | `Toonation::connect(key).await?` |
 | `new WeflabBuilder(key).addListener(..).build()` | `Weflab::connect(key).await?` |
-| `new YouTubeBuilder().setApiKey(k).setVideoId(v).build()` | `YouTube::new(k)?.connect(v).await?` |
+| `new YouTubeBuilder().setApiKey(k).setVideoId(v).build()` | `YouTube::new()?.connect(v).await?` |
 | `new TwitchBuilder()...build()` | `TwitchChat`, `TwitchEvents`, `Helix` |
 | listener의 `onDonation` | `next()`의 `Event::Message` |
 
