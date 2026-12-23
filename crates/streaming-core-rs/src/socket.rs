@@ -4,7 +4,8 @@ use std::future::Future;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use futures_util::{SinkExt, StreamExt};
-use tokio::time::{Instant, MissedTickBehavior, interval, sleep, timeout};
+use tokio::net::TcpStream;
+use tokio::time::{Instant, MissedTickBehavior, interval, interval_at, sleep, timeout, timeout_at};
 use tokio_tungstenite::{
     connect_async,
     tungstenite::{
@@ -12,6 +13,7 @@ use tokio_tungstenite::{
         client::IntoClientRequest,
         http::{HeaderValue, header::SEC_WEBSOCKET_PROTOCOL},
     },
+    MaybeTlsStream, WebSocketStream,
 };
 
 use crate::{Connection, Context, Control, Error, Event, Result};
@@ -63,6 +65,16 @@ pub trait Protocol: Send + 'static {
         None
     }
 
+    /// 기존 연결을 유지한 채 새 WebSocket으로 이전할 주소
+    fn take_reconnect_url(&mut self) -> Option<String> {
+        None
+    }
+
+    /// 이전용 WebSocket에서 새 세션의 Welcome을 수신했는지 여부
+    fn reconnect_complete(&self) -> bool {
+        false
+    }
+
     fn on_open(&mut self, _actions: &mut Actions<Self::Message>) {}
 
     fn on_text(&mut self, text: &str, actions: &mut Actions<Self::Message>) -> Result<()>;
@@ -82,6 +94,11 @@ pub trait Protocol: Send + 'static {
     /// WebSocket ping 간격. 세 번 넘게 수신이 없으면 재연결
     fn keepalive(&self) -> Option<Duration> {
         None
+    }
+
+    /// WebSocket ping 프레임의 페이로드
+    fn ping_payload(&self) -> Vec<u8> {
+        Vec::new()
     }
 
     fn on_command(
@@ -229,7 +246,8 @@ async fn session<P: Protocol>(
     let mut ticker = interval(protocol.tick());
     ticker.set_missed_tick_behavior(MissedTickBehavior::Delay);
     let ping_every = protocol.keepalive();
-    let mut pinger = interval(ping_every.unwrap_or(Duration::from_secs(3600)));
+    let ping_interval = ping_every.unwrap_or(Duration::from_secs(3600));
+    let mut pinger = interval_at(Instant::now() + ping_interval, ping_interval);
     let mut last_received = Instant::now();
 
     loop {
@@ -272,6 +290,11 @@ async fn session<P: Protocol>(
                     }
                     actions.errors.push(error);
                 }
+                if let Some(url) = protocol.take_reconnect_url() {
+                    deliver(context, &mut actions);
+                    socket = migrate(&mut socket, protocol, context, options, url).await?;
+                    last_received = Instant::now();
+                }
             }
             _ = ticker.tick() => {
                 if !*ready && Instant::now() > deadline {
@@ -283,7 +306,7 @@ async fn session<P: Protocol>(
                 if last_received.elapsed() > ping_every.unwrap_or_default() * 3 {
                     return finished(*ready, Some("ping timeout".into()));
                 }
-                socket.send(Message::Ping(Vec::new().into())).await?;
+                socket.send(Message::Ping(protocol.ping_payload().into())).await?;
             }
             control = context.control.recv() => match control {
                 Some(Control::Command(command, reply)) => {
@@ -305,6 +328,100 @@ async fn session<P: Protocol>(
                     return Ok(End::ByUser);
                 }
             },
+        }
+    }
+}
+
+type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
+
+async fn migrate<P: Protocol>(
+    old_socket: &mut Socket,
+    protocol: &mut P,
+    context: &Context<P::Message, P::Command>,
+    options: Options,
+    url: String,
+) -> Result<Socket> {
+    let deadline = Instant::now() + options.connect_timeout;
+    let timed_out = || Error::Unavailable("timed out while migrating WebSocket session".into());
+
+    let request = {
+        let mut request = url.into_client_request()?;
+        if let Some(subprotocol) = protocol.subprotocol() {
+            request
+                .headers_mut()
+                .insert(SEC_WEBSOCKET_PROTOCOL, HeaderValue::from_static(subprotocol));
+        }
+        request
+    };
+
+    let (mut new_socket, _) = timeout_at(deadline, connect_async(request))
+        .await
+        .map_err(|_| timed_out())??;
+    let mut actions = Actions::default();
+
+    loop {
+        tokio::select! {
+            frame = old_socket.next() => {
+                match frame {
+                    Some(Ok(Message::Text(text))) => {
+                        if let Err(error) = protocol.on_text(text.as_str(), &mut actions) {
+                            if error.is_fatal() {
+                                return Err(error);
+                            }
+                            actions.errors.push(error);
+                        }
+                        deliver(context, &mut actions);
+                    }
+                    Some(Ok(Message::Ping(payload))) => {
+                        old_socket.send(Message::Pong(payload)).await?;
+                    }
+                    Some(Ok(Message::Close(frame))) => {
+                        return Err(Error::Unavailable(format!(
+                            "old WebSocket closed during migration: {}",
+                            frame.map(|frame| frame.reason.to_string()).unwrap_or_default()
+                        )));
+                    }
+                    Some(Ok(_)) => {}
+                    Some(Err(error)) => return Err(error.into()),
+                    None => return Err(Error::Unavailable("old WebSocket ended during migration".into())),
+                }
+            }
+            frame = new_socket.next() => {
+                match frame {
+                    Some(Ok(Message::Text(text))) => {
+                        if let Err(error) = protocol.on_text(text.as_str(), &mut actions) {
+                            if error.is_fatal() {
+                                return Err(error);
+                            }
+                            actions.errors.push(error);
+                        }
+                        if protocol.reconnect_complete() {
+                            actions.ready = false;
+                            let errors = timeout_at(deadline, protocol.on_ready())
+                                .await
+                                .map_err(|_| timed_out())??;
+                            actions.errors.extend(errors);
+                            deliver(context, &mut actions);
+                            let _ = old_socket.close(None).await;
+                            return Ok(new_socket);
+                        }
+                        deliver(context, &mut actions);
+                    }
+                    Some(Ok(Message::Ping(payload))) => {
+                        new_socket.send(Message::Pong(payload)).await?;
+                    }
+                    Some(Ok(Message::Close(frame))) => {
+                        return Err(Error::Unavailable(format!(
+                            "new WebSocket closed before migration completed: {}",
+                            frame.map(|frame| frame.reason.to_string()).unwrap_or_default()
+                        )));
+                    }
+                    Some(Ok(_)) => {}
+                    Some(Err(error)) => return Err(error.into()),
+                    None => return Err(Error::Unavailable("new WebSocket ended before migration completed".into())),
+                }
+            }
+            () = tokio::time::sleep_until(deadline) => return Err(timed_out()),
         }
     }
 }

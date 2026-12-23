@@ -92,6 +92,9 @@ impl TwitchEvents {
             broadcaster_id: broadcaster_id.into(),
             kinds: kinds.to_vec(),
             session_id: None,
+            reconnect_url: None,
+            connecting_to_reconnect: false,
+            migrated_session: false,
             silence_limit: Duration::from_secs(60),
             last_message: Instant::now(),
         };
@@ -104,6 +107,9 @@ struct EventSub {
     broadcaster_id: String,
     kinds: Vec<SubscriptionKind>,
     session_id: Option<String>,
+    reconnect_url: Option<String>,
+    connecting_to_reconnect: bool,
+    migrated_session: bool,
     silence_limit: Duration,
     last_message: Instant,
 }
@@ -117,6 +123,16 @@ impl Protocol for EventSub {
         Ok("wss://eventsub.wss.twitch.tv/ws".into())
     }
 
+    fn take_reconnect_url(&mut self) -> Option<String> {
+        let url = self.reconnect_url.take();
+        self.connecting_to_reconnect = url.is_some();
+        url
+    }
+
+    fn reconnect_complete(&self) -> bool {
+        self.migrated_session
+    }
+
     fn on_text(&mut self, text: &str, actions: &mut Actions<TwitchEvent>) -> Result<()> {
         self.last_message = Instant::now();
         let json: Value = serde_json::from_str(text)?;
@@ -125,12 +141,19 @@ impl Protocol for EventSub {
             "session_welcome" => {
                 let session = &payload["session"];
                 self.session_id = session["id"].as_str().map(String::from);
+                self.migrated_session = self.connecting_to_reconnect;
+                self.connecting_to_reconnect = false;
                 if let Some(seconds) = session["keepalive_timeout_seconds"].as_u64() {
                     self.silence_limit = Duration::from_secs(seconds + 10);
                 }
                 actions.ready = true;
             }
-            "session_reconnect" => actions.close = Some("server asked to reconnect".into()),
+            "session_reconnect" => {
+                self.reconnect_url = payload["session"]["reconnect_url"].as_str().map(String::from);
+                if self.reconnect_url.is_none() {
+                    actions.close = Some("server sent an invalid reconnect message".into());
+                }
+            }
             "revocation" => actions.errors.push(Error::Unavailable(format!(
                 "subscription revoked: {} ({})",
                 payload["subscription"]["type"], payload["subscription"]["status"]
@@ -145,6 +168,10 @@ impl Protocol for EventSub {
     }
 
     async fn on_ready(&mut self) -> Result<Vec<Error>> {
+        if self.migrated_session {
+            self.migrated_session = false;
+            return Ok(Vec::new());
+        }
         let session_id = self.session_id.clone().unwrap_or_default();
         let mut errors = Vec::new();
         for kind in &self.kinds {
@@ -163,6 +190,12 @@ impl Protocol for EventSub {
             return Err(errors.remove(0));
         }
         Ok(errors)
+    }
+
+    fn on_disconnect(&mut self, _actions: &mut Actions<TwitchEvent>) {
+        self.session_id = None;
+        self.migrated_session = false;
+        self.connecting_to_reconnect = false;
     }
 
     fn on_tick(&mut self, actions: &mut Actions<TwitchEvent>) {
@@ -220,6 +253,60 @@ fn parse_event(kind: &str, event: &Value) -> Option<TwitchEvent> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn migrates_eventsub_session_without_resubscribing() {
+        let mut protocol = EventSub {
+            helix: Helix::new("client", "token").unwrap(),
+            broadcaster_id: "123".into(),
+            kinds: vec![SubscriptionKind::Cheer],
+            session_id: Some("old".into()),
+            reconnect_url: None,
+            connecting_to_reconnect: false,
+            migrated_session: false,
+            silence_limit: Duration::from_secs(60),
+            last_message: Instant::now(),
+        };
+        let mut actions = Actions::default();
+        protocol.on_text(
+            r#"{"metadata":{"message_type":"session_reconnect"},"payload":{"session":{"reconnect_url":"wss://new.example/ws"}}}"#,
+            &mut actions,
+        ).unwrap();
+        assert!(actions.close.is_none());
+        assert_eq!(
+            protocol.take_reconnect_url().as_deref(),
+            Some("wss://new.example/ws")
+        );
+        protocol.on_text(
+            r#"{"metadata":{"message_type":"session_welcome"},"payload":{"session":{"id":"new","keepalive_timeout_seconds":10}}}"#,
+            &mut actions,
+        ).unwrap();
+        assert!(protocol.reconnect_complete());
+        assert_eq!(protocol.session_id.as_deref(), Some("new"));
+        assert!(protocol.on_ready().await.unwrap().is_empty());
+        assert!(!protocol.migrated_session);
+    }
+
+    #[tokio::test]
+    async fn resets_to_fresh_session_after_migration_failure() {
+        let mut protocol = EventSub {
+            helix: Helix::new("client", "token").unwrap(),
+            broadcaster_id: "123".into(),
+            kinds: vec![SubscriptionKind::Cheer],
+            session_id: Some("old".into()),
+            reconnect_url: Some("wss://expired.example/ws".into()),
+            connecting_to_reconnect: false,
+            migrated_session: false,
+            silence_limit: Duration::from_secs(60),
+            last_message: Instant::now(),
+        };
+        assert_eq!(
+            protocol.take_reconnect_url().as_deref(),
+            Some("wss://expired.example/ws")
+        );
+        protocol.on_disconnect(&mut Actions::default());
+        assert_eq!(protocol.url().await.unwrap(), "wss://eventsub.wss.twitch.tv/ws");
+    }
 
     #[test]
     fn parses_notifications() {
