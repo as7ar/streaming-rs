@@ -7,13 +7,12 @@ use futures_util::{SinkExt, StreamExt};
 use tokio::net::TcpStream;
 use tokio::time::{Instant, MissedTickBehavior, interval, interval_at, sleep, timeout, timeout_at};
 use tokio_tungstenite::{
-    connect_async,
+    MaybeTlsStream, WebSocketStream, connect_async,
     tungstenite::{
         Message,
         client::IntoClientRequest,
         http::{HeaderValue, header::SEC_WEBSOCKET_PROTOCOL},
     },
-    MaybeTlsStream, WebSocketStream,
 };
 
 use crate::{Connection, Context, Control, Error, Event, Result};
@@ -354,9 +353,8 @@ async fn migrate<P: Protocol>(
         request
     };
 
-    let (mut new_socket, _) = timeout_at(deadline, connect_async(request))
-        .await
-        .map_err(|_| timed_out())??;
+    let (mut new_socket, _) =
+        timeout_at(deadline, connect_async(request)).await.map_err(|_| timed_out())??;
     let mut actions = Actions::default();
 
     loop {

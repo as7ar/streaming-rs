@@ -68,16 +68,10 @@ async fn load_payload(key: &str) -> Result<String> {
 
 /// 페이지의 스크립트에는 `\u0022payload\u0022:\u0022...\u0022,` 형태로 포함
 fn parse_payload(html: &str) -> Option<String> {
-    let patterns = [
-        r#""payload"\s*:\s*"([^"]+)""#,
-        r#"\\u0022payload\\u0022:\\u0022([^\\"]+)\\u0022"#,
-    ];
+    let patterns =
+        [r#""payload"\s*:\s*"([^"]+)""#, r#"\\u0022payload\\u0022:\\u0022([^\\"]+)\\u0022"#];
     let payload = patterns.iter().find_map(|pattern| {
-        regex::Regex::new(pattern)
-            .ok()?
-            .captures(html)?
-            .get(1)
-            .map(|value| value.as_str())
+        regex::Regex::new(pattern).ok()?.captures(html)?.get(1).map(|value| value.as_str())
     })?;
     let safe = payload.chars().all(|c| c.is_ascii_alphanumeric() || "._-=".contains(c));
     (safe && !payload.is_empty()).then(|| payload.to_owned())

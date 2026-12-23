@@ -273,10 +273,7 @@ mod tests {
             &mut actions,
         ).unwrap();
         assert!(actions.close.is_none());
-        assert_eq!(
-            protocol.take_reconnect_url().as_deref(),
-            Some("wss://new.example/ws")
-        );
+        assert_eq!(protocol.take_reconnect_url().as_deref(), Some("wss://new.example/ws"));
         protocol.on_text(
             r#"{"metadata":{"message_type":"session_welcome"},"payload":{"session":{"id":"new","keepalive_timeout_seconds":10}}}"#,
             &mut actions,
@@ -300,10 +297,7 @@ mod tests {
             silence_limit: Duration::from_secs(60),
             last_message: Instant::now(),
         };
-        assert_eq!(
-            protocol.take_reconnect_url().as_deref(),
-            Some("wss://expired.example/ws")
-        );
+        assert_eq!(protocol.take_reconnect_url().as_deref(), Some("wss://expired.example/ws"));
         protocol.on_disconnect(&mut Actions::default());
         assert_eq!(protocol.url().await.unwrap(), "wss://eventsub.wss.twitch.tv/ws");
     }
