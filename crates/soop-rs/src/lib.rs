@@ -222,6 +222,10 @@ impl Protocol for SoopProtocol {
     type Message = SoopEvent;
     type Command = std::convert::Infallible;
 
+    fn subprotocol(&self) -> Option<&'static str> {
+        Some("chat")
+    }
+
     async fn url(&mut self) -> Result<String> {
         self.live = live_info(&self.requested_id).await?;
         Ok(format!(
