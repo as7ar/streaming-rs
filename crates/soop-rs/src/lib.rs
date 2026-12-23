@@ -270,7 +270,7 @@ impl Protocol for SoopProtocol {
                 let [message, id, _, _, _, nickname, ..] = data.as_slice() else {
                     return Err(Error::Parse("short chat packet".into()));
                 };
-                let waiting = self.pending.iter().position(|(_, d)| d.donor.nickname == *nickname);
+                let waiting = self.pending.iter().position(|(_, d)| d.donor.id == *id);
                 if let Some((_, mut donation)) = waiting.and_then(|i| self.pending.remove(i)) {
                     donation.message = (*message).into();
                     actions.emit.push(SoopEvent::Donation(donation));

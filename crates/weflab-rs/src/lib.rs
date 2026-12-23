@@ -125,7 +125,7 @@ fn parse_login_data(html: &str) -> Result<StreamerData> {
     let data: Value =
         serde_json::Deserializer::from_str(object).into_iter().next().ok_or_else(missing)??;
     let idx = text(&data["idx"]);
-    if idx.is_empty() {
+    if idx.is_empty() || !idx.chars().all(|c| c.is_ascii_alphanumeric()) {
         return Err(missing());
     }
     Ok(StreamerData {
@@ -145,11 +145,14 @@ struct WeflabProtocol {
 
 fn parse_donation(json: &str) -> Result<Option<Donation>> {
     let packet: Value = serde_json::from_str(json)?;
-    let body = &packet[1];
-    let data = &body["data"];
     if packet[0] != "msg" {
         return Ok(None);
     }
+    let body = &packet[1];
+    if body["type"] != "donation" && body["type"] != "test_donation" {
+        return Ok(None);
+    }
+    let data = &body["data"];
     let Some(amount) = number(&data["value"]) else { return Ok(None) };
     Ok(Some(Donation {
         user: User { nickname: text(&data["uname"]), uid: text(&data["uid"]) },
@@ -173,7 +176,7 @@ impl Protocol for WeflabProtocol {
     type Command = std::convert::Infallible;
 
     async fn url(&mut self) -> Result<String> {
-        let idx: String = self.idx.chars().filter(char::is_ascii_alphanumeric).collect();
+        let idx = &self.idx;
         Ok(format!(
             "wss://ssmain.weflab.com/socket.io/?idx={idx}&type=page&page=chat&EIO=4&transport=websocket"
         ))
