@@ -36,23 +36,35 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b36b61b0-69cc-43cf-a6b8-234b04868a66" name="변경" comment="feat: streaming-rs">
-      <change beforePath="$PROJECT_DIR$/website/docs/concepts/errors.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/concepts/errors.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/concepts/secrets.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/concepts/secrets.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/getting-started/quick-start.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/getting-started/quick-start.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/intro.mdx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/platforms/chzzk-openapi.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/chzzk-openapi.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/platforms/chzzk.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/chzzk.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/platforms/soop.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/soop.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/platforms/toonation.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/toonation.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/platforms/twitch.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/twitch.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/platforms/weflab.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/weflab.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docs/platforms/youtube.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/youtube.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/docusaurus.config.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/website/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/website/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/sidebars.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/website/src/css/custom.css" beforeDir="false" afterPath="$PROJECT_DIR$/website/src/css/custom.css" afterDir="false" />
+    <list default="true" id="b36b61b0-69cc-43cf-a6b8-234b04868a66" name="변경" comment="docs: 웹사이트를 TypeScript와 밝은 테마로 개편">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/concepts/errors.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/concepts/events.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/concepts/secrets.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/getting-started/installation.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/getting-started/quick-start.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/guides/migration.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/guides/publishing.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/intro.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/chzzk-openapi.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/chzzk.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/soop.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/toonation.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/twitch.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/weflab.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/youtube.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docusaurus.config.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/sidebars.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/src/css/custom.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/src/pages/index.module.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/src/pages/index.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/src/prism/rust.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/src/theme/CodeBlock/index.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/static/img/banner.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/static/img/logo.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/tsconfig.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,6 +76,65 @@
   </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="wKpA3uR3" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000778777" />
+      <entry key="MS500" value="1.0095123064922562" />
+      <entry key="S2" value="1.3286781325932961" />
+      <entry key="S5" value="1.820880597187912" />
+      <entry key="S10" value="2.232193410822606" />
+      <entry key="S30" value="3.191156187342583" />
+      <entry key="S60" value="6.014444820971789" />
+      <entry key="M2" value="12.18949714125734" />
+      <entry key="M5" value="22.982616275386267" />
+      <entry key="M10" value="29.616198367482145" />
+      <entry key="M15" value="32.384373654515485" />
+      <entry key="M30" value="35.49633696729625" />
+      <entry key="H1" value="37.19594744362075" />
+      <entry key="H2" value="38.084486201413306" />
+      <entry key="H4" value="38.53881554599496" />
+      <entry key="D1" value="38.92265507115465" />
+      <entry key="W1" value="38.988938885276625" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="6.111678153491096E-6" />
+      <entry key="MS500" value="0.09221474284174834" />
+      <entry key="S2" value="0.7608698196876562" />
+      <entry key="S5" value="1.4844719190023987" />
+      <entry key="S10" value="2.0276992069713677" />
+      <entry key="S30" value="3.1108367184456944" />
+      <entry key="S60" value="5.972142006812496" />
+      <entry key="M2" value="12.167210583461484" />
+      <entry key="M5" value="22.972887819957606" />
+      <entry key="M10" value="29.611062320116098" />
+      <entry key="M15" value="32.38087149742974" />
+      <entry key="M30" value="35.494541231230855" />
+      <entry key="H1" value="37.195037229727745" />
+      <entry key="H2" value="38.0840278475285" />
+      <entry key="H4" value="38.538585536404156" />
+      <entry key="D1" value="38.92261661876099" />
+      <entry key="W1" value="38.98893338917694" />
+    </decayedShown>
   </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
@@ -92,7 +163,8 @@
     "nodejs_package_manager_path": "npm",
     "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
     "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "org.rust.first.attach.projects": "true"
+    "org.rust.first.attach.projects": "true",
+    "ts.external.directory.path": "/Users/mrjimin/RustroverProjects/streaming-rs/website/node_modules/typescript/lib"
   }
 }]]></component>
   <component name="RustProjectSettings">
@@ -113,6 +185,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="feat: streaming-rs" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: streaming-rs" />
+    <MESSAGE value="docs: 웹사이트를 TypeScript와 밝은 테마로 개편" />
+    <option name="LAST_COMMIT_MESSAGE" value="docs: 웹사이트를 TypeScript와 밝은 테마로 개편" />
   </component>
 </project>
