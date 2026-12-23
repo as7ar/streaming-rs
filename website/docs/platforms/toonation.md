@@ -6,7 +6,7 @@ title: 투네이션
 
 알림창 주소 `https://toon.at/widget/alertbox/<키>`의 `<키>` 필요.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::toonation::Toonation;
 use streaming_rs::Event;
 

@@ -8,7 +8,7 @@ title: 치지직 채팅과 세션
 
 ## 채팅
 
-```rust,no_run
+```rust no_run
 use streaming_rs::chzzk::{Chzzk, chat::ChatEvent};
 use streaming_rs::Event;
 
@@ -36,7 +36,7 @@ while let Some(event) = chat.next().await {
 
 OpenAPI의 세션 이벤트. 재연결 시 구독 복구.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::chzzk::{Chzzk, SessionEventType, SessionType, session::SessionEvent};
 use streaming_rs::Event;
 

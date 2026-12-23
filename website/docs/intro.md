@@ -1,13 +1,9 @@
 ---
 title: 소개
-slug: /
+slug: /intro
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # streaming-rs
-
-<img src={useBaseUrl('/img/banner.svg')} alt="streaming-rs" />
 
 방송 채팅·후원 수신용 Rust 라이브러리 모음. 플랫폼별 크레이트로 분리, 필요한 것만 선택.
 

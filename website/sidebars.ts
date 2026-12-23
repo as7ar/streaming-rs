@@ -1,4 +1,6 @@
-export default {
+import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
+
+const sidebars: SidebarsConfig = {
   docs: [
     'intro',
     { type: 'category', label: '시작하기', collapsed: false, items: ['getting-started/installation', 'getting-started/quick-start'] },
@@ -12,3 +14,5 @@ export default {
     { type: 'category', label: '가이드', collapsed: false, items: ['guides/publishing', 'guides/migration'] },
   ],
 };
+
+export default sidebars;

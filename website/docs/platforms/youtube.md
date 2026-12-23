@@ -6,7 +6,7 @@ title: YouTube
 
 [YouTube Data API v3](https://developers.google.com/youtube/v3) 키와 라이브 영상 ID 필요.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::youtube::{YouTube, YouTubeEvent};
 use streaming_rs::Event;
 

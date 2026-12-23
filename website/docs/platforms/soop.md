@@ -6,7 +6,7 @@ title: SOOP
 
 방송 중인 스트리머의 채팅·별풍선 수신. 로그인 불필요.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::soop::{Soop, SoopEvent};
 use streaming_rs::Event;
 

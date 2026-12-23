@@ -6,7 +6,7 @@ title: 오류 처리
 
 모든 크레이트가 같은 `Error` 사용.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::{Error, soop::Soop};
 
 #[tokio::main]

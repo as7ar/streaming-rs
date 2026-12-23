@@ -8,7 +8,7 @@ title: Twitch
 
 읽기는 로그인 없이 가능.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::twitch::TwitchChat;
 use streaming_rs::Event;
 
@@ -33,7 +33,7 @@ while let Some(event) = chat.next().await {
 | `Subscribe`, `Resubscribe`, `Gift` | `channel:read:subscriptions` |
 | `Redemption` | `channel:read:redemptions` |
 
-```rust,no_run
+```rust no_run
 use streaming_rs::twitch::{Helix, SubscriptionKind, TwitchEvents};
 
 # async fn run() -> streaming_rs::Result<()> {

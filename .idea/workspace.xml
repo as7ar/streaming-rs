@@ -36,7 +36,24 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b36b61b0-69cc-43cf-a6b8-234b04868a66" name="변경" comment="" />
+    <list default="true" id="b36b61b0-69cc-43cf-a6b8-234b04868a66" name="변경" comment="feat: streaming-rs">
+      <change beforePath="$PROJECT_DIR$/website/docs/concepts/errors.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/concepts/errors.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/concepts/secrets.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/concepts/secrets.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/getting-started/quick-start.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/getting-started/quick-start.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/intro.mdx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/chzzk-openapi.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/chzzk-openapi.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/chzzk.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/chzzk.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/soop.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/soop.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/toonation.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/toonation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/twitch.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/twitch.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/weflab.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/weflab.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docs/platforms/youtube.md" beforeDir="false" afterPath="$PROJECT_DIR$/website/docs/platforms/youtube.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/docusaurus.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/website/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/website/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/sidebars.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/website/src/css/custom.css" beforeDir="false" afterPath="$PROJECT_DIR$/website/src/css/custom.css" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -47,6 +64,9 @@
   </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="wKpA3uR3" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
@@ -90,5 +110,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="feat: streaming-rs" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: streaming-rs" />
   </component>
 </project>

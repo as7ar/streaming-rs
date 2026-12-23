@@ -6,7 +6,7 @@ title: 빠른 시작
 
 치지직 채팅은 API 키 없이 읽기 가능. 첫 확인용으로 적합. 채널 ID는 채널 주소의 마지막 부분.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::chzzk::{Chzzk, chat::ChatEvent};
 use streaming_rs::Event;
 
@@ -37,7 +37,7 @@ cargo run
 
 연결마다 task 하나.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::{soop::Soop, twitch::TwitchChat};
 
 #[tokio::main]

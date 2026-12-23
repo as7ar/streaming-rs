@@ -26,7 +26,7 @@ title: 치지직 REST와 OAuth
 | `users()` | 로그인한 사용자 |
 | `oauth()` | 로그인, 토큰 갱신과 폐기 |
 
-```rust,no_run
+```rust no_run
 use streaming_rs::chzzk::Chzzk;
 
 # async fn run() -> streaming_rs::Result<()> {
@@ -42,7 +42,7 @@ println!("{}: {}", channel.channel_name, live.is_online());
 
 [치지직 개발자 센터](https://developers.chzzk.naver.com)에 Redirect URL `http://localhost:8080/oauth_callback`을 등록.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::chzzk::Chzzk;
 
 # async fn run() -> streaming_rs::Result<()> {

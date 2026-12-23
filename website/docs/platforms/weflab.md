@@ -6,7 +6,7 @@ title: 위플랩
 
 `https://weflab.com/page/<키>`의 `<키>` 필요.
 
-```rust,no_run
+```rust no_run
 use streaming_rs::weflab::Weflab;
 use streaming_rs::Event;
 
