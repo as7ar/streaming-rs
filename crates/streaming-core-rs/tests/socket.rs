@@ -40,12 +40,13 @@ async fn server(greeting: &'static str) -> String {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("ws://{}", listener.local_addr().unwrap());
     tokio::spawn(async move {
-        for attempt in 0.. {
+        let mut first = true;
+        loop {
             let (stream, _) = listener.accept().await.unwrap();
             let mut ws = accept_async(stream).await.unwrap();
             ws.next().await;
             ws.send(Message::text(greeting)).await.unwrap();
-            if attempt == 0 {
+            if std::mem::take(&mut first) {
                 ws.send(Message::text("first")).await.unwrap();
                 ws.close(None).await.ok();
                 continue;
