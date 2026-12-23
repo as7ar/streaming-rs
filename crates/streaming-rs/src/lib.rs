@@ -4,6 +4,8 @@
 //! streaming-rs = { version = "0.1", features = ["chzzk", "soop"] }
 //! ```
 
+#[cfg(feature = "cime")]
+pub use cime_rs as cime;
 #[cfg(feature = "chzzk")]
 pub use chzzk_rs as chzzk;
 #[cfg(feature = "soop")]
